@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تتبع الطلب | متجر كعبول VIP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .track-box { max-width: 620px; margin: 56px auto; background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 32px; }
+    .track-form { display: flex; gap: 12px; margin: 18px 0 28px; }
+    .track-form input { flex: 1; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); font-family: inherit; }
+    .step { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><img src="assets/logo.jpg" alt="الشعار" class="brand-logo-img" /><div class="brand-text"><span class="brand-ar">متجر كعبول</span><span class="brand-en">KAABOOL • ELECTRONICS</span></div></a>
+      <nav class="nav-links"><a href="index.html">الرئيسية</a><a href="catalog.html">المتجر</a><a href="track-order.html" class="active">تتبع الطلب</a></nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="track-box">
+      <h2>تتبع شحنتك VIP</h2>
+      <form class="track-form" onsubmit="event.preventDefault(); document.getElementById('trackResult').style.display='block';">
+        <input type="text" placeholder="أدخل رقم الطلب (مثال: TS-9042)" required />
+        <button type="submit" class="btn btn-gold">تتبع</button>
+      </form>
+      <div id="trackResult" style="display:none;">
+        <div class="step"><span>1. تم تأكيد الطلب</span><strong class="gold-text">مكتمل ✓</strong></div>
+        <div class="step"><span>2. التجهيز والفحص الهندسي</span><strong class="gold-text">مكتمل ✓</strong></div>
+        <div class="step"><span>3. في الطريق مع فريق التركيب VIP</span><strong>جاري التوصيل</strong></div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

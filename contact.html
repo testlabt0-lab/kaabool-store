@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تواصل معنا | متجر كعبول VIP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .contact-wrap { max-width: 680px; margin: 56px auto; background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 32px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-field input, .form-field textarea { padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); font-family: inherit; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><img src="assets/logo.jpg" alt="الشعار" class="brand-logo-img" /><div class="brand-text"><span class="brand-ar">متجر كعبول</span><span class="brand-en">KAABOOL • ELECTRONICS</span></div></a>
+      <nav class="nav-links"><a href="index.html">الرئيسية</a><a href="contact.html" class="active">تواصل معنا</a></nav>
+    </div>
+  </header>
+  <main class="container">
+    <form class="contact-wrap" onsubmit="event.preventDefault(); alert('تم استلام رسالتك، سيتواصل معك فريق الكونسيرج قريباً.');">
+      <h2 style="margin-bottom:18px;">تواصل مع خدمة كبار الشخصيات</h2>
+      <div class="form-field"><label>الاسم</label><input type="text" required placeholder="الاسم الكامل" /></div>
+      <div class="form-field"><label>البريد الإلكتروني</label><input type="email" required placeholder="name@example.com" /></div>
+      <div class="form-field"><label>الرسالة</label><textarea rows="4" required placeholder="كيف يمكننا مساعدتك؟"></textarea></div>
+      <button type="submit" class="btn btn-gold btn-full">إرسال الرسالة</button>
+    </form>
+  </main>
+</body>
+</html>

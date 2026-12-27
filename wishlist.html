@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المفضلة | متجر كعبول VIP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><img src="assets/logo.jpg" alt="الشعار" class="brand-logo-img" /><div class="brand-text"><span class="brand-ar">متجر كعبول</span><span class="brand-en">KAABOOL • ELECTRONICS</span></div></a>
+      <nav class="nav-links"><a href="index.html">الرئيسية</a><a href="catalog.html">المتجر</a><a href="wishlist.html" class="active">المفضلة</a></nav>
+    </div>
+  </header>
+  <main class="container" style="padding: 48px 24px 80px;">
+    <h1 style="font-size:1.8rem; margin-bottom:24px;">قائمة المفضلة</h1>
+    <div class="products-grid" id="wishGrid"></div>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    const wishGrid = document.getElementById("wishGrid");
+    function renderWish() {
+      const list = JSON.parse(localStorage.getItem("vip_wishlist") || "[]");
+      if (list.length === 0) {
+        wishGrid.innerHTML = `<p style="color:var(--slate);">قائمة المفضلة فارغة حالياً. <a href="catalog.html" style="color:var(--champagne);">تصفح المنتجات</a></p>`;
+        return;
+      }
+      wishGrid.innerHTML = list.map(p => `
+        <article class="product-card">
+          <div class="product-img">${svgIcons[p.category] || svgIcons.oled}</div>
+          <span class="product-brand">${p.brand}</span>
+          <h3 class="product-title">${p.title}</h3>
+          <div class="product-footer">
+            <span class="product-price">${formatPrice(p.price)}</span>
+            <button class="add-btn" onclick="addToCart(${p.id})">أضف للحقيبة</button>
+          </div>
+        </article>
+      `).join("");
+    }
+    renderWish();
+  </script>
+</body>
+</html>

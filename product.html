@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تفاصيل المنتج | كعبول — KAABOOL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .breadcrumb { padding: 20px 0 8px; font-size: 0.85rem; color: var(--text-muted); display: flex; gap: 8px; }
+    .pd-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; padding: 14px 0 40px; align-items: start; }
+    .pd-hero { height: 380px; border-radius: 18px; background: var(--bg-elevated); border: 1px solid var(--border); display: grid; place-items: center; color: var(--emerald); position: relative; }
+    .pd-hero svg { width: 120px; height: 120px; }
+    .swatches { display: flex; gap: 10px; margin: 10px 0 18px; }
+    .swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; }
+    .swatch.active { border-color: var(--emerald); box-shadow: 0 0 0 3px var(--emerald-soft); }
+    .spec-row { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .spec-row:last-child { border-bottom: none; }
+    @media (max-width: 900px) { .pd-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="كعبول KAABOOL">
+        <span data-k-mark></span>
+        <div class="brand-text">
+          <span class="brand-title">كعبول</span>
+          <span class="brand-sub">KAABOOL</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="catalog.html">المتجر</a>
+        <a href="checkout.html">السلة والدفع</a>
+        <a href="admin.html">لوحة الإدارة</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-theme-toggle aria-label="تبديل المظهر"></button>
+        <button class="icon-btn" id="cartToggle" aria-label="سلة التسوق">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="badge tabular" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb" id="breadcrumb"></div>
+    <div class="pd-grid" id="detailContainer"></div>
+
+    <section class="section">
+      <div class="section-header"><div class="section-title"><h2>منتجات غالباً ما تُشترى معاً</h2></div><a href="catalog.html" class="section-link">عرض الكل ←</a></div>
+      <div class="products-grid" id="relatedGrid"></div>
+    </section>
+  </main>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header"><h3>سلة التسوق</h3><button class="icon-btn" id="closeCart" style="width:34px;height:34px;">✕</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-row total"><span>الإجمالي</span><span id="cartTotal" class="tabular">$0.00</span></div>
+      <button class="btn btn-primary btn-full" id="checkoutBtn">متابعة إلى الدفع ←</button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = Number(params.get("id")) || 1;
+    const item = KABOOL_PRODUCTS.find((p) => p.id === id) || KABOOL_PRODUCTS[0];
+    let selectedQty = 1;
+
+    document.getElementById("breadcrumb").innerHTML = `<a href="index.html">الرئيسية</a> / <a href="catalog.html">${item.categoryLabel}</a> / <span style="color:var(--text-primary);">${item.title}</span>`;
+
+    document.getElementById("detailContainer").innerHTML = `
+      <div class="card">
+        <div class="pd-hero" style="padding:0;overflow:hidden;background:#0a1419;">
+          ${item.badge ? `<span class="pill pill-${item.badgeType} product-badge-top" style="z-index:2;backdrop-filter:blur(6px);">${item.badge}</span>` : ""}
+          <img src="${item.image}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <div style="margin-top:20px;">
+          <h3 style="margin-bottom:10px;">المواصفات الفنية الكاملة</h3>
+          ${item.specs.map(([k, v]) => `<div class="spec-row"><span style="color:var(--text-secondary);">${k}</span><strong class="tabular">${v}</strong></div>`).join("")}
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">${item.brand} • ${item.sku}</span>
+          <span class="pill ${item.stock > 0 ? "pill-emerald" : "pill-danger"} tabular">${item.stock > 0 ? `متوفر (${item.stock} قطعة)` : "نفذت الكمية"}</span>
+        </div>
+        <h1 style="font-size:1.75rem;font-weight:800;line-height:1.3;">${item.title}</h1>
+        <div class="product-rating tabular" style="font-size:0.95rem;">★★★★★ ${item.rating.toFixed(1)} <span>(${item.reviews} تقييم موثّق) • تم بيع ${item.sold} قطعة</span></div>
+
+        <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:14px;padding:16px;">
+          <div class="product-price-row tabular">
+            <span style="font-size:2rem;font-weight:800;">${formatPrice(item.price)}</span>
+            ${item.oldPrice ? `<span class="price-old" style="font-size:1rem;">${formatPrice(item.oldPrice)}</span>` : ""}
+            ${item.discount ? `<span class="pill pill-emerald">وفر ${item.discount}%</span>` : ""}
+          </div>
+          <p style="font-size:0.84rem;color:var(--text-secondary);margin-top:6px;">أو 4 دفعات بدون فوائد بقيمة <strong class="tabular" style="color:var(--emerald);">${formatPrice(item.price / 4)}</strong> عبر تابي.</p>
+        </div>
+
+        <div>
+          <strong style="font-size:0.88rem;">اختر اللون:</strong>
+          <div class="swatches">
+            ${item.colors.map((c, i) => `<button type="button" class="swatch ${i === 0 ? "active" : ""}" style="background:${c};" onclick="this.parentElement.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));this.classList.add('active');"></button>`).join("")}
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+          <div class="qty-control" style="padding:8px 14px;">
+            <button class="qty-btn" onclick="selectedQty++;document.getElementById('pdQty').textContent=selectedQty;">+</button>
+            <span id="pdQty" class="tabular" style="font-weight:800;min-width:24px;text-align:center;">1</span>
+            <button class="qty-btn" onclick="if(selectedQty>1){selectedQty--;document.getElementById('pdQty').textContent=selectedQty;}">-</button>
+          </div>
+          <button class="btn btn-primary" style="flex:1;" onclick="addToCart(${item.id}, selectedQty)" ${item.stock === 0 ? "disabled" : ""}>أضف إلى السلة</button>
+          <button class="btn btn-outline" onclick="addToCart(${item.id}, selectedQty);window.location.href='checkout.html';" ${item.stock === 0 ? "disabled" : ""}>اشترِ الآن</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
+          <div style="background:var(--bg-elevated);padding:12px;border-radius:12px;font-size:0.82rem;font-weight:700;display:flex;align-items:center;gap:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> شحن سريع مجاني</div>
+          <div style="background:var(--bg-elevated);padding:12px;border-radius:12px;font-size:0.82rem;font-weight:700;display:flex;align-items:center;gap:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> ضمان رسمي سنتين</div>
+          <div style="background:var(--bg-elevated);padding:12px;border-radius:12px;font-size:0.82rem;font-weight:700;display:flex;align-items:center;gap:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> استرجاع سهل 30 يوماً</div>
+          <div style="background:var(--bg-elevated);padding:12px;border-radius:12px;font-size:0.82rem;font-weight:700;display:flex;align-items:center;gap:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> منتج أصلي 100%</div>
+        </div>
+      </div>`;
+
+    const related = KABOOL_PRODUCTS.filter((p) => p.id !== item.id).slice(0, 4);
+    document.getElementById("relatedGrid").innerHTML = related.map(renderProductCardHTML).join("");
+  </script>
+</body>
+</html>

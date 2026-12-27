@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول | متجر كعبول VIP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .auth-box { max-width: 440px; margin: 64px auto; background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 32px; }
+    .auth-tabs { display: flex; gap: 10px; margin-bottom: 24px; }
+    .auth-tab { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--alabaster); font-family: inherit; font-weight: 700; cursor: pointer; }
+    .auth-tab.active { background: var(--obsidian); color: var(--champagne-light); border-color: var(--obsidian); }
+    .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-field input { padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); font-family: inherit; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><img src="assets/logo.jpg" alt="الشعار" class="brand-logo-img" /><div class="brand-text"><span class="brand-ar">متجر كعبول</span><span class="brand-en">KAABOOL • ELECTRONICS</span></div></a>
+      <nav class="nav-links"><a href="index.html">الرئيسية</a><a href="catalog.html">المتجر</a></nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="auth-box">
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchTab('login', this)">تسجيل الدخول</button>
+        <button class="auth-tab" onclick="switchTab('register', this)">حساب جديد</button>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('مرحباً بك في متجر كعبول VIP!'); window.location.href='account.html';">
+        <div class="form-field" id="nameField" style="display:none;"><label>الاسم الكامل</label><input type="text" placeholder="محمد العتيبي" /></div>
+        <div class="form-field"><label>البريد الإلكتروني</label><input type="email" required placeholder="name@example.com" /></div>
+        <div class="form-field"><label>كلمة المرور</label><input type="password" required placeholder="••••••••" /></div>
+        <button type="submit" class="btn btn-gold btn-full" id="authBtn">دخول</button>
+      </form>
+    </div>
+  </main>
+  <script>
+    function switchTab(mode, btn) {
+      document.querySelectorAll('.auth-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('nameField').style.display = mode === 'register' ? 'flex' : 'none';
+      document.getElementById('authBtn').textContent = mode === 'register' ? 'إنشاء حساب VIP' : 'دخول';
+    }
+  </script>
+</body>
+</html>

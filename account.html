@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حسابي | متجر تساهيل VIP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .account-wrap { padding: 48px 0 80px; display: grid; grid-template-columns: 300px 1fr; gap: 28px; }
+    .profile-card, .orders-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .order-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .order-item:last-child { border-bottom: none; }
+    .status-pill { padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: #ecfdf5; color: #047857; }
+    @media (max-width: 900px) { .account-wrap { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="vip-topbar"><p>عضوية تساهيل VIP الذهبية &nbsp;|&nbsp; أولوية التوصيل والتركيب</p></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="متجر تساهيل">
+        <img src="assets/logo.jpg" alt="شعار متجر تساهيل" class="brand-logo-img" />
+        <div class="brand-text">
+          <span class="brand-ar">متجر تساهيل</span>
+          <span class="brand-en">TASAHEEL • PARISIAN EDITION</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="catalog.html">المتجر</a>
+        <a href="account.html" class="active">حسابي</a>
+        <a href="about.html">عن تساهيل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container account-wrap">
+    <aside class="profile-card">
+      <span class="vip-pill" style="background:var(--obsidian); color:var(--champagne);">عضو VIP ذهبي</span>
+      <h2 style="font-size:1.35rem; margin-bottom:6px;">محمد العتيبي</h2>
+      <p style="color:var(--slate); font-size:0.88rem; margin-bottom:20px;">mohammed@example.com</p>
+      <div style="border-top:1px solid var(--border); padding-top:16px; font-size:0.9rem;">
+        <p style="margin-bottom:8px;"><strong>المدينة:</strong> الرياض، حي الملقا</p>
+        <p><strong>نقاط الولاء:</strong> 2,450 نقطة</p>
+      </div>
+    </aside>
+
+    <section class="orders-card">
+      <h2 style="font-size:1.35rem; margin-bottom:18px;">طلباتي الأخيرة</h2>
+      <div class="order-item">
+        <div>
+          <strong>طلب #TS-9042</strong>
+          <p style="font-size:0.85rem; color:var(--slate);">شاشة سامسونج 65 بوصة 4K OLED</p>
+        </div>
+        <span class="status-pill">تم التوصيل والتركيب</span>
+        <strong>6,499 ر.س</strong>
+      </div>
+      <div class="order-item">
+        <div>
+          <strong>طلب #TS-8815</strong>
+          <p style="font-size:0.85rem; color:var(--slate);">سماعة بانغ آند أولفسن Beoplay H95</p>
+        </div>
+        <span class="status-pill">مكتمل</span>
+        <strong>3,899 ر.س</strong>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/logo.jpg" alt="شعار متجر تساهيل" class="brand-logo-img" />
+        <div class="brand-text">
+          <span class="brand-ar">متجر تساهيل</span>
+          <span class="brand-en">TASAHEEL • PARISIAN EDITION</span>
+        </div>
+      </div>
+      <p class="copyright">© 2026 متجر تساهيل للإلكترونيات والكهربائيات. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+</body>
+</html>

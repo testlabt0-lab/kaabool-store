@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الإدارة | كعبول — KAABOOL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <!-- Persistent Right Sidebar (RTL) -->
+    <aside class="admin-sidebar">
+      <a href="index.html" class="brand" style="padding:6px 8px;">
+        <span data-k-mark></span>
+        <div class="brand-text">
+          <span class="brand-title">كعبول</span>
+          <span class="brand-sub">KAABOOL</span>
+        </div>
+      </a>
+
+      <nav class="admin-nav" id="adminNav">
+        <button class="admin-nav-btn active" data-view="dashboard">
+          <span class="nav-left"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> لوحة التحكم</span>
+        </button>
+        <button class="admin-nav-btn" data-view="orders">
+          <span class="nav-left"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> الطلبات</span>
+          <span class="nav-count tabular">24</span>
+        </button>
+        <button class="admin-nav-btn" data-view="products">
+          <span class="nav-left"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4.27 9 5.15M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg> المنتجات والمخزون</span>
+        </button>
+        <button class="admin-nav-btn" data-view="customers">
+          <span class="nav-left"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg> العملاء</span>
+        </button>
+        <button class="admin-nav-btn" data-view="reports">
+          <span class="nav-left"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg> التقارير والتحليلات</span>
+        </button>
+        <button class="admin-nav-btn" data-view="settings">
+          <span class="nav-left"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> إعدادات المتجر</span>
+        </button>
+        <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;" />
+        <a href="index.html" class="admin-nav-btn">
+          <span class="nav-left"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg> عرض المتجر العام</span>
+        </a>
+      </nav>
+
+      <div class="card" style="padding:12px;display:flex;align-items:center;gap:10px;background:var(--bg-subtle);">
+        <div style="width:34px;height:34px;border-radius:var(--radius-sm);background:var(--ink);color:var(--bg-canvas);display:grid;place-items:center;font-weight:700;font-size:0.86rem;">م</div>
+        <div>
+          <div style="font-size:0.84rem;font-weight:600;">المدير العام</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);" dir="ltr">admin@kaabool.store</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="admin-main">
+      <!-- Sticky Topbar -->
+      <header class="admin-topbar">
+        <div class="search-box" style="flex:1;max-width:440px;">
+          <input type="search" id="adminSearch" placeholder="ابحث عن طلب، عميل، أو منتج..." style="width:100%;" />
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="icon-btn" data-theme-toggle aria-label="تبديل المظهر"></button>
+          <button class="icon-btn" onclick="showToast('لديك 3 إشعارات جديدة: طلبات قيد التجهيز')" aria-label="الإشعارات">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="badge tabular" style="background:var(--danger);">3</span>
+          </button>
+          <span class="pill pill-emerald">العربية • RTL</span>
+        </div>
+      </header>
+
+      <main class="admin-content" id="viewRoot"></main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const ORDERS = [
+      { id: "#ORD-10472", customer: "أحمد المنصوري", email: "ahmed.m@example.com", phone: "+966 50 123 4567", city: "الرياض، السعودية", payment: "Apple Pay", total: 249.99, status: "تم التوصيل", statusType: "emerald", date: "30 يونيو 2025", items: [["سماعات كعبول ستوديو برو ANC", 199.99], ["موزع USB-C الذكي 7 في 1", 50.00]] },
+      { id: "#ORD-10471", customer: "سارة محمد", email: "sara.m@example.com", phone: "+966 55 882 1104", city: "جدة، السعودية", payment: "بطاقة ائتمان", total: 129.50, status: "قيد التجهيز", statusType: "blue", date: "30 يونيو 2025", items: [["سماعات NovaPods الجيل الثالث", 129.50]] },
+      { id: "#ORD-10470", customer: "محمد علي", email: "m.ali@example.com", phone: "+966 54 209 3310", city: "الدمام، السعودية", payment: "تابي", total: 349.00, status: "تم الشحن", statusType: "amber", date: "29 يونيو 2025", items: [["ساعة PulseFit الذكية ألترا", 249.00], ["شاحن GaN سريع 140 واط", 59.99], ["شريط إضاءة LED ذكي", 40.01]] },
+      { id: "#ORD-10469", customer: "فاطمة حسن", email: "fatima.h@example.com", phone: "+966 56 441 7721", city: "الرياض، السعودية", payment: "بطاقة ائتمان", total: 199.99, status: "تم التوصيل", statusType: "emerald", date: "29 يونيو 2025", items: [["سماعات كعبول ستوديو برو ANC", 199.99]] },
+      { id: "#ORD-10468", customer: "يوسف أحمد", email: "yousef.a@example.com", phone: "+966 59 712 4090", city: "مكة المكرمة", payment: "الدفع عند الاستلام", total: 89.75, status: "قيد الانتظار", statusType: "purple", date: "28 يونيو 2025", items: [["شاحن GaN سريع 140 واط", 59.99], ["ملحقات كعبول", 29.76]] },
+      { id: "#ORD-10467", customer: "خالد العتيبي", email: "khalid.o@example.com", phone: "+966 50 998 1122", city: "دبي، الإمارات", payment: "Apple Pay", total: 159.00, status: "ملغي", statusType: "danger", date: "28 يونيو 2025", items: [["كيبورد ميكانيكي RGB برو", 159.00]] }
+    ];
+
+    const CUSTOMERS = [
+      { name: "أحمد المنصوري", email: "ahmed.m@example.com", city: "الرياض، السعودية", seg: "VIP", segType: "amber", orders: 18, spent: 3420, pts: 3420, last: "قبل ساعتين" },
+      { name: "سارة محمد", email: "sara.m@example.com", city: "جدة، السعودية", seg: "عائد", segType: "emerald", orders: 9, spent: 1245.5, pts: 1245, last: "قبل 5 ساعات" },
+      { name: "محمد علي", email: "m.ali@example.com", city: "الدمام، السعودية", seg: "VIP", segType: "amber", orders: 14, spent: 2890, pts: 2890, last: "أمس" },
+      { name: "فاطمة حسن", email: "fatima.h@example.com", city: "الرياض، السعودية", seg: "عائد", segType: "emerald", orders: 7, spent: 980, pts: 980, last: "قبل يومين" },
+      { name: "يوسف أحمد", email: "yousef.a@example.com", city: "مكة المكرمة", seg: "جديد", segType: "blue", orders: 1, spent: 89.75, pts: 90, last: "قبل 3 أيام" },
+      { name: "نورة الحربي", email: "noura.h@example.com", city: "المدينة المنورة", seg: "معرض للخسارة", segType: "danger", orders: 4, spent: 540, pts: 540, last: "قبل 28 يوماً" }
+    ];
+
+    let currentView = "dashboard";
+    let selectedOrderIdx = 0;
+    let selectedCustomerIdx = 0;
+
+    const root = document.getElementById("viewRoot");
+
+    function sparkline(color) {
+      return `<svg width="96" height="34" viewBox="0 0 100 36" fill="none"><path d="M2 30 C 18 28, 26 14, 42 18 C 58 22, 68 8, 82 11 C 90 12, 95 6, 98 4" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+    }
+
+    function renderSalesChart() {
+      return `
+        <svg viewBox="0 0 640 230" style="width:100%;height:auto;display:block;">
+          <defs>
+            <linearGradient id="emeraldFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="var(--border)" stroke-dasharray="4 4">
+            <line x1="20" y1="40" x2="620" y2="40"/>
+            <line x1="20" y1="95" x2="620" y2="95"/>
+            <line x1="20" y1="150" x2="620" y2="150"/>
+            <line x1="20" y1="200" x2="620" y2="200"/>
+          </g>
+          <path d="M20 170 C90 140, 140 160, 210 125 C280 90, 350 115, 420 75 C490 45, 550 60, 620 28 L620 200 L20 200 Z" fill="url(#emeraldFill)"/>
+          <path d="M20 170 C90 140, 140 160, 210 125 C280 90, 350 115, 420 75 C490 45, 550 60, 620 28" stroke="#10b981" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M20 185 C100 175, 170 172, 240 155 C320 135, 390 148, 470 122 C540 102, 580 110, 620 92" stroke="#64748b" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+          <circle cx="420" cy="75" r="6" fill="#10b981" stroke="#fff" stroke-width="2"/>
+          <rect x="372" y="34" width="96" height="28" rx="8" fill="var(--bg-card)" stroke="#10b981"/>
+          <text x="420" y="53" text-anchor="middle" fill="var(--emerald)" font-size="12" font-weight="800">$24,780</text>
+          <g fill="var(--text-muted)" font-size="11">
+            <text x="24" y="220">1 يونيو</text>
+            <text x="165" y="220">7 يونيو</text>
+            <text x="310" y="220">14 يونيو</text>
+            <text x="455" y="220">21 يونيو</text>
+            <text x="580" y="220">30 يونيو</text>
+          </g>
+        </svg>`;
+    }
+
+    function renderDashboard() {
+      root.innerHTML = `
+        <div class="hero-banner" style="padding:28px 32px;grid-template-columns:1fr auto;">
+          <div>
+            <span class="pill pill-emerald">متجر ذكي .. خيار أذكى</span>
+            <h1 style="font-size:1.75rem;margin:10px 0 6px;">مرحباً بعودتك، <span class="accent">يا مدير!</span></h1>
+            <p style="color:var(--text-secondary);font-size:0.94rem;">إليك ملخص أداء متجر كعبول والمبيعات اللحظية اليوم.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="switchView('products')">+ إضافة منتج</button>
+            <button class="btn btn-outline btn-sm" onclick="switchView('orders')">عرض الطلبات (24)</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid-4">
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-icon" style="background:var(--emerald-soft);color:var(--emerald);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><span class="pill pill-emerald tabular">↑ 12.5%</span></div>
+            <div class="kpi-label">إجمالي المبيعات</div>
+            <div style="display:flex;justify-content:space-between;align-items:end;"><div class="kpi-value tabular">$24,780</div>${sparkline("#10b981")}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-icon" style="background:var(--blue-soft);color:var(--blue);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><span class="pill pill-blue tabular">↑ 8.7%</span></div>
+            <div class="kpi-label">إجمالي الطلبات</div>
+            <div style="display:flex;justify-content:space-between;align-items:end;"><div class="kpi-value tabular">1,248</div>${sparkline("#3b82f6")}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-icon" style="background:var(--purple-soft);color:var(--purple);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><span class="pill pill-purple tabular">↑ 10.2%</span></div>
+            <div class="kpi-label">إجمالي العملاء</div>
+            <div style="display:flex;justify-content:space-between;align-items:end;"><div class="kpi-value tabular">6,240</div>${sparkline("#8b5cf6")}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-icon" style="background:var(--amber-soft);color:var(--amber);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4.27 9 5.15M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></div><span class="pill pill-amber tabular">↑ 7.1%</span></div>
+            <div class="kpi-label">إجمالي المنتجات</div>
+            <div style="display:flex;justify-content:space-between;align-items:end;"><div class="kpi-value tabular">3,750</div>${sparkline("#f59e0b")}</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.35fr 0.85fr;gap:18px;align-items:start;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+              <div>
+                <h3 style="font-size:1.1rem;">نظرة عامة على المبيعات</h3>
+                <div style="display:flex;align-items:center;gap:10px;margin-top:4px;">
+                  <strong class="tabular" style="font-size:1.4rem;">$24,780</strong>
+                  <span class="pill pill-emerald tabular">↑ 12.5% عن الفترة السابقة</span>
+                </div>
+              </div>
+              <span class="pill pill-blue">آخر 30 يوماً</span>
+            </div>
+            ${renderSalesChart()}
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <h3>أحدث الطلبات</h3>
+                <button class="btn btn-outline btn-sm" onclick="switchView('orders')">عرض الكل</button>
+              </div>
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>الطلب</th><th>العميل</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+                  <tbody>
+                    ${ORDERS.slice(0, 5).map((o, idx) => `
+                      <tr onclick="selectedOrderIdx=${idx};switchView('orders');">
+                        <td class="tabular" dir="ltr" style="font-weight:700;color:var(--emerald);white-space:nowrap;text-align:right;">${o.id}</td>
+                        <td>${o.customer}</td>
+                        <td class="tabular">${formatPrice(o.total)}</td>
+                        <td><span class="pill pill-${o.statusType}">${o.status}</span></td>
+                      </tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-bottom:12px;">إجراءات سريعة</h3>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <button class="btn btn-primary btn-sm" onclick="switchView('products')">+ إضافة منتج</button>
+                <button class="btn btn-outline btn-sm" onclick="switchView('customers')">إضافة عميل</button>
+                <button class="btn btn-outline btn-sm" onclick="switchView('reports')">عرض التقارير</button>
+                <button class="btn btn-outline btn-sm" onclick="switchView('settings')">إعدادات المتجر</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderOrders() {
+      const sel = ORDERS[selectedOrderIdx] || ORDERS[0];
+      root.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h1 style="font-size:1.6rem;">إدارة الطلبات</h1>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">متابعة ومعالجة وتجهيز طلبات المتجر لحظة بلحظة.</p>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-outline btn-sm" onclick="showToast('تم تصدير ملف الطلبات CSV')">تصدير CSV</button>
+            <button class="btn btn-primary btn-sm" onclick="showToast('فتح نموذج إنشاء طلب جديد')">+ إنشاء طلب</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid-5">
+          <div class="kpi-card"><div class="kpi-label">إجمالي الطلبات</div><div class="kpi-value tabular" style="color:var(--emerald);">1,248</div></div>
+          <div class="kpi-card"><div class="kpi-label">قيد الانتظار</div><div class="kpi-value tabular" style="color:var(--purple);">42</div></div>
+          <div class="kpi-card"><div class="kpi-label">قيد التجهيز</div><div class="kpi-value tabular" style="color:var(--blue);">86</div></div>
+          <div class="kpi-card"><div class="kpi-label">تم الشحن</div><div class="kpi-value tabular" style="color:var(--amber);">154</div></div>
+          <div class="kpi-card"><div class="kpi-label">تم التوصيل</div><div class="kpi-value tabular" style="color:var(--emerald);">966</div></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.45fr 0.75fr;gap:18px;align-items:start;">
+          <div class="card">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>رقم الطلب</th><th>العميل</th><th>الدفع</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+                <tbody>
+                  ${ORDERS.map((o, idx) => `
+                    <tr class="${idx === selectedOrderIdx ? "selected" : ""}" onclick="selectedOrderIdx=${idx};renderOrders();">
+                      <td class="tabular" dir="ltr" style="font-weight:800;color:var(--emerald);white-space:nowrap;text-align:right;">${o.id}</td>
+                      <td>${o.customer}</td>
+                      <td>${o.payment}</td>
+                      <td class="tabular" style="font-weight:700;">${formatPrice(o.total)}</td>
+                      <td><span class="pill pill-${o.statusType}">${o.status}</span></td>
+                      <td style="color:var(--text-muted);">${o.date}</td>
+                    </tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 class="tabular" dir="ltr" style="white-space:nowrap;">${sel.id}</h3>
+              <span class="pill pill-${sel.statusType}">${sel.status}</span>
+            </div>
+            <div style="background:var(--bg-elevated);padding:14px;border-radius:12px;">
+              <strong>${sel.customer}</strong>
+              <div style="font-size:0.82rem;color:var(--text-secondary);">${sel.email}</div>
+              <div class="tabular" style="font-size:0.82rem;color:var(--text-secondary);">${sel.phone}</div>
+              <div style="font-size:0.8rem;color:var(--emerald);margin-top:4px;display:flex;align-items:center;gap:4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ${sel.city}</div>
+            </div>
+            <div>
+              <h4 style="font-size:0.88rem;margin-bottom:8px;">المنتجات المطلوبة</h4>
+              ${sel.items.map(([n, p]) => `<div class="cart-row" style="padding:6px 0;"><span>${n}</span><strong class="tabular">${formatPrice(p)}</strong></div>`).join("")}
+            </div>
+            <div class="cart-row total"><span>الإجمالي</span><span class="tabular">${formatPrice(sel.total)}</span></div>
+            <div style="display:flex;gap:10px;">
+              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="window.print()">طباعة الفاتورة</button>
+              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="showToast('تم إرسال رابط التتبع للعميل')">تتبع الشحنة</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderProducts() {
+      root.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h1 style="font-size:1.6rem;">المنتجات والمخزون</h1>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">إدارة كتالوج الإلكترونيات، الأسعار، وحالة المخزون الفورية.</p>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-outline btn-sm" onclick="showToast('تم استيراد الكتالوج بنجاح')">استيراد CSV</button>
+            <button class="btn btn-primary btn-sm" onclick="showToast('فتح نموذج إضافة منتج جديد')">+ إضافة منتج</button>
+          </div>
+        </div>
+        <div class="kpi-grid-4">
+          <div class="kpi-card"><div class="kpi-label">إجمالي المنتجات</div><div class="kpi-value tabular" style="color:var(--amber);">3,750</div></div>
+          <div class="kpi-card"><div class="kpi-label">متوفر</div><div class="kpi-value tabular" style="color:var(--emerald);">3,412</div></div>
+          <div class="kpi-card"><div class="kpi-label">مخزون منخفض</div><div class="kpi-value tabular" style="color:var(--amber);">284</div></div>
+          <div class="kpi-card"><div class="kpi-label">نفذت الكمية</div><div class="kpi-value tabular" style="color:var(--danger);">54</div></div>
+        </div>
+        <div class="products-grid">${KABOOL_PRODUCTS.map(renderProductCardHTML).join("")}</div>`;
+    }
+
+    function renderCustomers() {
+      const c = CUSTOMERS[selectedCustomerIdx] || CUSTOMERS[0];
+      root.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h1 style="font-size:1.6rem;">إدارة العملاء</h1>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">ملفات العملاء، فئات الولاء، وسجل المشتريات.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="showToast('فتح نموذج إضافة عميل')">+ إضافة عميل</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.45fr 0.75fr;gap:18px;align-items:start;">
+          <div class="card">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>العميل</th><th>الفئة</th><th>الطلبات</th><th>الإنفاق</th><th>آخر نشاط</th></tr></thead>
+                <tbody>
+                  ${CUSTOMERS.map((x, idx) => `
+                    <tr class="${idx === selectedCustomerIdx ? "selected" : ""}" onclick="selectedCustomerIdx=${idx};renderCustomers();">
+                      <td><strong>${x.name}</strong><div style="font-size:0.75rem;color:var(--text-muted);">${x.email}</div></td>
+                      <td><span class="pill pill-${x.segType}">${x.seg}</span></td>
+                      <td class="tabular">${x.orders}</td>
+                      <td class="tabular" style="font-weight:700;">${formatPrice(x.spent)}</td>
+                      <td style="color:var(--text-muted);">${x.last}</td>
+                    </tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:48px;height:48px;border-radius:14px;background:var(--emerald-soft);color:var(--emerald);display:grid;place-items:center;font-weight:800;font-size:1.2rem;">${c.name[0]}</div>
+              <div>
+                <strong>${c.name}</strong>
+                <div style="font-size:0.8rem;color:var(--text-secondary);display:flex;align-items:center;gap:4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ${c.city}</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+              <div style="background:var(--bg-elevated);padding:10px;border-radius:10px;"><div style="font-size:0.74rem;color:var(--text-muted);">الإنفاق</div><strong class="tabular">${formatPrice(c.spent)}</strong></div>
+              <div style="background:var(--bg-elevated);padding:10px;border-radius:10px;"><div style="font-size:0.74rem;color:var(--text-muted);">الطلبات</div><strong class="tabular">${c.orders}</strong></div>
+              <div style="background:var(--bg-elevated);padding:10px;border-radius:10px;"><div style="font-size:0.74rem;color:var(--text-muted);">المتوسط</div><strong class="tabular">${formatPrice(c.spent / c.orders)}</strong></div>
+            </div>
+            <div class="stock-bar-wrap">
+              <div class="stock-bar-label"><span>نقاط الولاء البلاتيني</span><span class="tabular">${c.pts} / 4,000</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, Math.round((c.pts / 4000) * 100))}%"></div></div>
+            </div>
+            <button class="btn btn-primary btn-sm btn-full" onclick="showToast('تم إرسال رسالة ترحيبية إلى ${c.name}')">إرسال رسالة</button>
+          </div>
+        </div>`;
+    }
+
+    function renderReports() {
+      root.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h1 style="font-size:1.6rem;">التقارير والتحليلات</h1>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">الإيرادات، الأرباح، أداء الأقسام، والمدن الأعلى مبيعاً.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="window.print()">تصدير PDF</button>
+        </div>
+
+        <div class="kpi-grid-4">
+          <div class="kpi-card"><div class="kpi-label">إجمالي الإيرادات</div><div class="kpi-value tabular" style="color:var(--emerald);">$98,420</div><span class="pill pill-emerald tabular">↑ 14.2%</span></div>
+          <div class="kpi-card"><div class="kpi-label">صافي الربح</div><div class="kpi-value tabular" style="color:var(--blue);">$29,526</div><span class="pill pill-blue tabular">هامش 30.0%</span></div>
+          <div class="kpi-card"><div class="kpi-label">متوسط قيمة الطلب</div><div class="kpi-value tabular" style="color:var(--purple);">$154.80</div><span class="pill pill-purple tabular">↑ 3.9%</span></div>
+          <div class="kpi-card"><div class="kpi-label">معدل الإرجاع</div><div class="kpi-value tabular" style="color:var(--amber);">1.8%</div><span class="pill pill-emerald tabular">↓ 0.4%</span></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.3fr 0.7fr;gap:18px;align-items:start;">
+          <div class="card">
+            <h3 style="margin-bottom:14px;">اتجاه الإيرادات والأرباح</h3>
+            ${renderSalesChart()}
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+            <h3>أعلى المدن والمناطق</h3>
+            ${[
+              ["الرياض", "$41,200", 42, ""],
+              ["جدة", "$24,600", 25, "blue"],
+              ["الدمام", "$14,760", 15, "purple"],
+              ["دبي", "$11,810", 12, "amber"],
+              ["مدن أخرى", "$6,050", 6, ""]
+            ].map(([city, val, pct, cls]) => `
+              <div class="stock-bar-wrap">
+                <div class="stock-bar-label"><strong>${city}</strong><span class="tabular">${val} • ${pct}%</span></div>
+                <div class="progress-track"><div class="progress-fill ${cls}" style="width:${pct}%"></div></div>
+              </div>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderSettings() {
+      const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
+      root.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h1 style="font-size:1.6rem;">إعدادات المتجر</h1>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">الهوية التجارية، بوابات الدفع، وتفضيلات الوضع الداكن/الفاتح.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="showToast('تم حفظ إعدادات متجر كعبول بنجاح')">حفظ التغييرات</button>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:16px;">هوية المتجر والعلامة التجارية</h3>
+          <div class="form-grid">
+            <div class="field"><label>اسم المتجر</label><input class="input" value="متجر كعبول للإلكترونيات والكهربائيات" /></div>
+            <div class="field"><label>الشعار اللفظي</label><input class="input" value="متجر ذكي .. خيار أذكى" /></div>
+            <div class="field"><label>البريد الإلكتروني</label><input class="input" value="support@kabool.store" /></div>
+            <div class="field"><label>رقم الدعم</label><input class="input tabular" value="+966 11 456 7890" /></div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <h3>بوابات الدفع الإلكتروني</h3>
+          ${[
+            ["مدى / Visa / Mastercard", "بوابة الدفع البنكية المباشرة", true],
+            ["Apple Pay", "الدفع السريع بلمسة واحدة", true],
+            ["تابي للتقسيط", "4 دفعات شهرية بدون فوائد", true],
+            ["الدفع عند الاستلام", "تحصيل نقدي أو شبكة عند التوصيل", true]
+          ].map(([name, desc, on]) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--bg-elevated);border-radius:12px;">
+              <div><strong>${name}</strong><div style="font-size:0.8rem;color:var(--text-secondary);">${desc}</div></div>
+              <label class="switch"><input type="checkbox" ${on ? "checked" : ""} onchange="showToast('تم تحديث حالة ${name}')" /><span class="slider"></span></label>
+            </div>`).join("")}
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:14px;">المظهر (Dark / Light Mode)</h3>
+          <div class="form-grid">
+            <button type="button" class="card" style="cursor:pointer;text-align:right;border-color:${currentTheme === "dark" ? "var(--emerald)" : "var(--border)"};background:#0c1920;color:#f1f5f9;" onclick="applyTheme('dark');renderSettings();">
+              <strong style="display:flex;align-items:center;gap:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> الوضع الداكن الزمردي</strong>
+              <div style="font-size:0.82rem;color:#94a3b8;margin-top:4px;">خلفية أوبسيديان داكنة مع توهج زمردي أنيق.</div>
+            </button>
+            <button type="button" class="card" style="cursor:pointer;text-align:right;border-color:${currentTheme === "light" ? "var(--emerald)" : "var(--border)"};background:#f3f9f6;color:#0f172a;" onclick="applyTheme('light');renderSettings();">
+              <strong style="display:flex;align-items:center;gap:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg> الوضع الفاتح النعناعي</strong>
+              <div style="font-size:0.82rem;color:#475569;margin-top:4px;">تصميم نهاري مريح ببطاقات بيضاء ولمسات زمردية.</div>
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function switchView(view) {
+      currentView = view;
+      document.querySelectorAll("#adminNav .admin-nav-btn[data-view]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.view === view);
+      });
+      if (view === "dashboard") renderDashboard();
+      if (view === "orders") renderOrders();
+      if (view === "products") renderProducts();
+      if (view === "customers") renderCustomers();
+      if (view === "reports") renderReports();
+      if (view === "settings") renderSettings();
+    }
+
+    document.querySelectorAll("#adminNav .admin-nav-btn[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    document.addEventListener("DOMContentLoaded", () => switchView("dashboard"));
+  </script>
+</body>
+</html>

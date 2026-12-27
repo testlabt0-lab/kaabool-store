@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الكتالوج | كعبول — KAABOOL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .catalog-layout { display: grid; grid-template-columns: 270px 1fr; gap: 24px; padding: 30px 0 64px; align-items: start; }
+    .filter-panel { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 20px; }
+    .filter-group { padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .filter-group:last-child { border-bottom: none; padding-bottom: 0; }
+    .filter-group h4 { font-size: 0.92rem; font-weight: 800; margin-bottom: 12px; }
+    .filter-opt { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; margin-bottom: 8px; cursor: pointer; color: var(--text-secondary); }
+    .filter-opt input { accent-color: var(--emerald); width: 16px; height: 16px; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 1024px) { .catalog-layout { grid-template-columns: 1fr; } .filter-panel { position: static; } .catalog-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .catalog-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="كعبول KAABOOL">
+        <span data-k-mark></span>
+        <div class="brand-text">
+          <span class="brand-title">كعبول</span>
+          <span class="brand-sub">KAABOOL</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="catalog.html" class="active">المتجر</a>
+        <a href="checkout.html">السلة والدفع</a>
+        <a href="admin.html">لوحة الإدارة</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="ابحث بالاسم أو SKU..." />
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <button class="icon-btn" data-theme-toggle aria-label="تبديل المظهر"></button>
+        <button class="icon-btn" id="cartToggle" aria-label="سلة التسوق">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="badge tabular" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container catalog-layout">
+    <aside class="card filter-panel">
+      <div class="filter-group">
+        <h4>الأقسام</h4>
+        <label class="filter-opt"><input type="radio" name="cat" value="all" checked /> الكل</label>
+        <label class="filter-opt"><input type="radio" name="cat" value="audio" /> الصوتيات والسماعات</label>
+        <label class="filter-opt"><input type="radio" name="cat" value="laptops" /> اللابتوبات</label>
+        <label class="filter-opt"><input type="radio" name="cat" value="wearables" /> الساعات الذكية</label>
+        <label class="filter-opt"><input type="radio" name="cat" value="power" /> الشواحن والطاقة</label>
+        <label class="filter-opt"><input type="radio" name="cat" value="smarthome" /> المنزل الذكي</label>
+        <label class="filter-opt"><input type="radio" name="cat" value="accessories" /> الإكسسوارات</label>
+      </div>
+      <div class="filter-group">
+        <h4>الحد الأقصى للسعر</h4>
+        <input type="range" id="priceRange" min="50" max="1500" step="50" value="1500" style="width:100%;accent-color:var(--emerald);" />
+        <div id="priceLabel" class="tabular" style="font-size:0.84rem;color:var(--emerald);font-weight:700;margin-top:6px;">حتى $1,500</div>
+      </div>
+      <div class="filter-group">
+        <label class="filter-opt"><input type="checkbox" id="onlyInStock" /> المتوفر في المخزون فقط</label>
+      </div>
+    </aside>
+
+    <section>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;margin-bottom:20px;">
+        <span class="pill pill-emerald tabular" id="resultCount">8 منتجات</span>
+        <select id="sortSelect" class="input" style="width:auto;min-width:200px;">
+          <option value="default">الترتيب: الأكثر مبيعاً</option>
+          <option value="asc">السعر: الأقل للأعلى</option>
+          <option value="desc">السعر: الأعلى للأقل</option>
+          <option value="rating">التقييم الأعلى</option>
+        </select>
+      </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+  </main>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header"><h3>سلة التسوق</h3><button class="icon-btn" id="closeCart" style="width:34px;height:34px;">✕</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-row total"><span>الإجمالي</span><span id="cartTotal" class="tabular">$0.00</span></div>
+      <button class="btn btn-primary btn-full" id="checkoutBtn">متابعة إلى الدفع ←</button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+  <script>
+    const grid = document.getElementById("catalogGrid");
+    const countEl = document.getElementById("resultCount");
+    const priceRange = document.getElementById("priceRange");
+    const priceLabel = document.getElementById("priceLabel");
+    const sortSelect = document.getElementById("sortSelect");
+    const onlyInStock = document.getElementById("onlyInStock");
+    const searchInput = document.getElementById("searchInput");
+
+    function renderCatalog() {
+      const maxPrice = Number(priceRange.value);
+      priceLabel.textContent = `حتى $${maxPrice.toLocaleString("en-US")}`;
+      let list = KABOOL_PRODUCTS.filter((p) => {
+        const matchCat = activeCategory === "all" || p.category === activeCategory;
+        const matchPrice = p.price <= maxPrice;
+        const matchStock = !onlyInStock.checked || p.stock > 0;
+        const q = searchQuery.toLowerCase();
+        const matchQ = !q || p.title.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q);
+        return matchCat && matchPrice && matchStock && matchQ;
+      });
+      if (sortSelect.value === "asc") list.sort((a, b) => a.price - b.price);
+      if (sortSelect.value === "desc") list.sort((a, b) => b.price - a.price);
+      if (sortSelect.value === "rating") list.sort((a, b) => b.rating - a.rating);
+
+      countEl.textContent = `${list.length} منتجات`;
+      grid.innerHTML = list.map(renderProductCardHTML).join("") || `<p class="empty-cart" style="grid-column:1/-1;">لا توجد منتجات مطابقة للفلاتر المحددة.</p>`;
+    }
+
+    document.querySelectorAll('input[name="cat"]').forEach((r) => {
+      r.addEventListener("change", (e) => { activeCategory = e.target.value; renderCatalog(); });
+    });
+    priceRange.addEventListener("input", renderCatalog);
+    sortSelect.addEventListener("change", renderCatalog);
+    onlyInStock.addEventListener("change", renderCatalog);
+    searchInput.addEventListener("input", (e) => { searchQuery = e.target.value.trim(); renderCatalog(); });
+
+    renderCatalog();
+  </script>
+</body>
+</html>
