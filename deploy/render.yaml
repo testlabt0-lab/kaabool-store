@@ -1,0 +1,106 @@
+# =========================================================
+# Render Blueprint — KAABOOL Store (Saleor 3.23 + Frontend)
+# Deploy via Render Dashboard -> Blueprints -> New Blueprint
+# =========================================================
+
+services:
+  # 1) KAABOOL Static Storefront & Admin UI
+  - type: web
+    name: kaabool-storefront
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /404.html
+
+  # 2) Saleor 3.23 GraphQL API (Docker Image)
+  - type: web
+    name: kaabool-saleor-api
+    runtime: image
+    image:
+      url: ghcr.io/saleor/saleor:3.23
+    plan: standard
+    healthCheckPath: /health/
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kaabool-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: kaabool-redis
+          type: redis
+          property: connectionString
+      - key: CELERY_BROKER_URL
+        fromService:
+          name: kaabool-redis
+          type: redis
+          property: connectionString
+      - key: CACHE_URL
+        fromService:
+          name: kaabool-redis
+          type: redis
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: RSA_PRIVATE_KEY
+        sync: false
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: ALLOWED_CLIENT_HOSTS
+        sync: false
+      - key: PUBLIC_URL
+        sync: false
+      - key: DASHBOARD_URL
+        sync: false
+
+  # 3) Celery Background Worker + Beat
+  - type: worker
+    name: kaabool-saleor-worker
+    runtime: image
+    image:
+      url: ghcr.io/saleor/saleor:3.23
+    plan: starter
+    dockerCommand: celery -A saleor --app=saleor.celeryconf:app worker --loglevel=info -B
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kaabool-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: kaabool-redis
+          type: redis
+          property: connectionString
+      - key: CELERY_BROKER_URL
+        fromService:
+          name: kaabool-redis
+          type: redis
+          property: connectionString
+      - key: CACHE_URL
+        fromService:
+          name: kaabool-redis
+          type: redis
+          property: connectionString
+      - key: SECRET_KEY
+        fromService:
+          name: kaabool-saleor-api
+          type: web
+          envVarKey: SECRET_KEY
+      - key: RSA_PRIVATE_KEY
+        sync: false
+
+  # 4) Managed Redis / Key Value (Cache & Broker)
+  - type: redis
+    name: kaabool-redis
+    plan: starter
+    maxmemoryPolicy: allkeys-lru
+    ipAllowList: []
+
+databases:
+  # 5) Managed PostgreSQL 15
+  - name: kaabool-db
+    postgresMajorVersion: "15"
+    plan: starter

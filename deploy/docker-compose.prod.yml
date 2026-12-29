@@ -1,0 +1,134 @@
+name: kaabool-store-prod
+
+services:
+  # ---------------------------------------------------------
+  # Saleor 3.23 GraphQL Backend API
+  # ---------------------------------------------------------
+  api:
+    image: ghcr.io/saleor/saleor:3.23
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      REDIS_URL: redis://cache:6379/0
+      CELERY_BROKER_URL: redis://cache:6379/1
+      CACHE_URL: redis://cache:6379/0
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS}
+      ALLOWED_CLIENT_HOSTS: ${ALLOWED_CLIENT_HOSTS}
+      PUBLIC_URL: https://${API_DOMAIN}/
+      DASHBOARD_URL: https://${DASHBOARD_DOMAIN}/
+      SECRET_KEY: ${SECRET_KEY}
+      RSA_PRIVATE_KEY: ${RSA_PRIVATE_KEY}
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    volumes:
+      - saleor-media:/app/media
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/')\" || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  # ---------------------------------------------------------
+  # Celery Worker + Beat Scheduler
+  # ---------------------------------------------------------
+  worker:
+    image: ghcr.io/saleor/saleor:3.23
+    command: celery -A saleor --app=saleor.celeryconf:app worker --loglevel=info -B
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      REDIS_URL: redis://cache:6379/0
+      CELERY_BROKER_URL: redis://cache:6379/1
+      CACHE_URL: redis://cache:6379/0
+      PUBLIC_URL: https://${API_DOMAIN}/
+      DASHBOARD_URL: https://${DASHBOARD_DOMAIN}/
+      SECRET_KEY: ${SECRET_KEY}
+      RSA_PRIVATE_KEY: ${RSA_PRIVATE_KEY}
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    volumes:
+      - saleor-media:/app/media
+
+  # ---------------------------------------------------------
+  # PostgreSQL 15 Database
+  # ---------------------------------------------------------
+  db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - saleor-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---------------------------------------------------------
+  # Valkey / Redis Cache & Celery Broker
+  # ---------------------------------------------------------
+  cache:
+    image: valkey/valkey:8.1-alpine
+    restart: unless-stopped
+    command: ["valkey-server", "--appendonly", "yes"]
+    volumes:
+      - saleor-redis:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---------------------------------------------------------
+  # KAABOOL Frontend (Nginx static server)
+  # ---------------------------------------------------------
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.frontend
+    restart: unless-stopped
+    expose:
+      - "80"
+
+  # ---------------------------------------------------------
+  # Automatic HTTPS Reverse Proxy (Caddy)
+  # ---------------------------------------------------------
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      STORE_DOMAIN: ${STORE_DOMAIN}
+      API_DOMAIN: ${API_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - api
+      - frontend
+
+volumes:
+  saleor-db:
+  saleor-redis:
+  saleor-media:
+  caddy-data:
+  caddy-config:
