@@ -135,6 +135,7 @@
     searchInput.addEventListener("input", (e) => { searchQuery = e.target.value.trim(); renderCatalog(); });
 
     renderCatalog();
+    window.addEventListener("kaabool:products-updated", renderCatalog);
   </script>
 </body>
 </html>

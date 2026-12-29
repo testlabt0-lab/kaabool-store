@@ -482,4 +482,137 @@ function initShell() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", initShell);
+document.addEventListener("DOMContentLoaded", () => {
+  initShell();
+  syncProductsFromSaleor();
+});
+
+// =========================================================
+// SALEOR GRAPHQL API CLIENT (with automatic demo fallback)
+// =========================================================
+window.KAABOOL_API_CONFIG = {
+  get url() {
+    return localStorage.getItem("kaabool_api_url") || "http://localhost:8001/graphql/";
+  },
+  set url(val) {
+    localStorage.setItem("kaabool_api_url", val.trim());
+  },
+  get channel() {
+    return localStorage.getItem("kaabool_channel") || "default-channel";
+  },
+  set channel(val) {
+    localStorage.setItem("kaabool_channel", val.trim());
+  }
+};
+window.KAABOOL_DATA_SOURCE = "demo";
+
+const SALEOR_PRODUCTS_QUERY = `
+  query KaaboolProducts($channel: String!) {
+    products(first: 12, channel: $channel) {
+      edges {
+        node {
+          id
+          name
+          slug
+          category { name slug }
+          thumbnail(size: 512) { url }
+          pricing {
+            priceRange {
+              start { gross { amount currency } }
+            }
+          }
+          variants {
+            sku
+            quantityAvailable
+          }
+        }
+      }
+    }
+  }
+`;
+
+async function syncProductsFromSaleor() {
+  // Skip localhost auto-probe on public HTTPS hosts unless user explicitly configured a remote API URL
+  const configured = localStorage.getItem("kaabool_api_url");
+  const isRemoteHost = location.protocol === "https:" && !location.hostname.includes("localhost");
+  if (isRemoteHost && !configured) return;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 2500);
+  try {
+    const res = await fetch(window.KAABOOL_API_CONFIG.url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        query: SALEOR_PRODUCTS_QUERY,
+        variables: { channel: window.KAABOOL_API_CONFIG.channel }
+      }),
+      signal: controller.signal
+    });
+    if (!res.ok) return;
+    const json = await res.json();
+    const edges = json?.data?.products?.edges;
+    if (!Array.isArray(edges) || edges.length === 0) return;
+
+    const mapped = edges.map(({ node }, i) => {
+      const v0 = node.variants?.[0] || {};
+      const amount = node.pricing?.priceRange?.start?.gross?.amount ?? 0;
+      const qty = typeof v0.quantityAvailable === "number" ? v0.quantityAvailable : 20;
+      const catSlug = (node.category?.slug || "accessories").toLowerCase();
+      return {
+        id: i + 100,
+        saleorId: node.id,
+        sku: v0.sku || `KB-${i + 1}`,
+        title: node.name,
+        brand: "KAABOOL",
+        category: ["audio", "laptops", "wearables", "power", "smarthome"].includes(catSlug) ? catSlug : "accessories",
+        categoryLabel: node.category?.name || "إلكترونيات",
+        image: node.thumbnail?.url || KABOOL_PRODUCTS[i % KABOOL_PRODUCTS.length].image,
+        price: Number(amount),
+        oldPrice: null,
+        discount: 0,
+        rating: 4.8,
+        reviews: 0,
+        sold: 0,
+        stock: qty,
+        badge: qty === 0 ? "نفذت الكمية" : qty <= 5 ? "مخزون منخفض" : "متوفر",
+        badgeType: qty === 0 ? "danger" : qty <= 5 ? "amber" : "emerald",
+        colors: ["#091822", "#007f56"],
+        specs: [["رمز المنتج", v0.sku || "-"], ["المصدر", "Saleor GraphQL API"]]
+      };
+    });
+
+    KABOOL_PRODUCTS.length = 0;
+    KABOOL_PRODUCTS.push(...mapped);
+    window.KAABOOL_DATA_SOURCE = "saleor";
+    window.dispatchEvent(new CustomEvent("kaabool:products-updated", { detail: { count: mapped.length, source: "saleor" } }));
+  } catch (_) {
+    // Silent fallback to built-in demo catalog when Saleor is offline
+    window.KAABOOL_DATA_SOURCE = "demo";
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+window.testSaleorConnection = async function (url, channel) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4000);
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: `{ shop { name } }` }),
+      signal: controller.signal
+    });
+    if (!res.ok) return { ok: false, message: `HTTP ${res.status}` };
+    const json = await res.json();
+    if (json?.data?.shop?.name) {
+      return { ok: true, message: `متصل بنجاح: ${json.data.shop.name}` };
+    }
+    return { ok: false, message: "استجابة غير متوقعة من الخادم" };
+  } catch (err) {
+    return { ok: false, message: "تعذّر الاتصال — يعمل الآن بالبيانات التجريبية (Demo)" };
+  } finally {
+    clearTimeout(timer);
+  }
+};

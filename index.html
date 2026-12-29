@@ -237,6 +237,10 @@
     });
 
     renderHome();
+    window.addEventListener("kaabool:products-updated", () => {
+      renderHome();
+      showToast("تمت مزامنة المنتجات الحية من Saleor API");
+    });
   </script>
 </body>
 </html>

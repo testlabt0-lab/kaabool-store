@@ -439,6 +439,27 @@
         </div>
 
         <div class="card">
+          <h3 style="margin-bottom:10px;">ربط Saleor GraphQL API</h3>
+          <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:14px;">
+            الحالة الحالية: <span class="pill ${window.KAABOOL_DATA_SOURCE === "saleor" ? "pill-emerald" : "pill-blue"}" id="apiStatusPill">${window.KAABOOL_DATA_SOURCE === "saleor" ? "متصل بـ Saleor API" : "وضع تجريبي (Demo Fallback)"}</span>
+          </p>
+          <div class="form-grid">
+            <div class="field">
+              <label>رابط GraphQL API</label>
+              <input class="input tabular" dir="ltr" id="saleorApiUrl" value="${window.KAABOOL_API_CONFIG.url}" placeholder="https://api.yourdomain.com/graphql/" />
+            </div>
+            <div class="field">
+              <label>القناة (Channel)</label>
+              <input class="input tabular" dir="ltr" id="saleorChannel" value="${window.KAABOOL_API_CONFIG.channel}" placeholder="default-channel" />
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveSaleorSettings()">حفظ ومزامنة</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="runApiTest()">اختبار الاتصال</button>
+          </div>
+        </div>
+
+        <div class="card">
           <h3 style="margin-bottom:14px;">المظهر (Dark / Light Mode)</h3>
           <div class="form-grid">
             <button type="button" class="card" style="cursor:pointer;text-align:right;border-color:${currentTheme === "dark" ? "var(--emerald)" : "var(--border)"};background:#0c1920;color:#f1f5f9;" onclick="applyTheme('dark');renderSettings();">
@@ -469,6 +490,27 @@
     document.querySelectorAll("#adminNav .admin-nav-btn[data-view]").forEach((btn) => {
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
+
+    window.saveSaleorSettings = async function () {
+      const url = document.getElementById("saleorApiUrl").value.trim();
+      const ch = document.getElementById("saleorChannel").value.trim();
+      window.KAABOOL_API_CONFIG.url = url;
+      window.KAABOOL_API_CONFIG.channel = ch;
+      showToast("تم حفظ الإعدادات — جارٍ اختبار الاتصال...");
+      await window.runApiTest();
+    };
+
+    window.runApiTest = async function () {
+      const url = document.getElementById("saleorApiUrl").value.trim();
+      const ch = document.getElementById("saleorChannel").value.trim();
+      const res = await window.testSaleorConnection(url, ch);
+      const pill = document.getElementById("apiStatusPill");
+      if (pill) {
+        pill.className = "pill " + (res.ok ? "pill-emerald" : "pill-amber");
+        pill.textContent = res.ok ? "متصل بـ Saleor API" : "وضع تجريبي (Demo Fallback)";
+      }
+      showToast(res.message);
+    };
 
     document.addEventListener("DOMContentLoaded", () => switchView("dashboard"));
   </script>
