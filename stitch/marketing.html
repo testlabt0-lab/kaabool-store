@@ -2,7 +2,7 @@
 <html class="dark" lang="en">
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>KABOOL — Marketing</title>
+<title>KAABOOL — Marketing</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
@@ -13,20 +13,50 @@
 <body class="bg-surface text-on-surface font-body-md antialiased">
 <script src="stitch-app.js"></script>
 <script>
-const DEFAULT_COUPONS = [
-  ["KABOOL25","25% Off","412 / 500","$100","$8,420","Jul 05, 2025","Active","bg-primary/15 text-primary",true],
-  ["WELCOME15","15% Off","628 / 1,000","$50","$5,210","No Expiry","Active","bg-primary/15 text-primary",true],
-  ["FREESHIP","Free Shipping","290 / 500","$75","$3,180","Jul 12, 2025","Active","bg-primary/15 text-primary",true],
-  ["FLASH50","$50 Off","98 / 100","$300","$1,640","Jun 30, 2025","Ending Soon","bg-secondary/15 text-secondary",true],
-  ["SPRING10","10% Off","500 / 500","$40","$2,950","May 31, 2025","Expired","bg-error/15 text-error",false],
-];
-let COUPONS;
-try {
-  const saved = JSON.parse(localStorage.getItem("kabool_stitch_coupons"));
-  COUPONS = Array.isArray(saved) && saved.length ? saved : DEFAULT_COUPONS;
-} catch (_) {
-  COUPONS = DEFAULT_COUPONS;
+let CAMPAIGNS = KaboolStore.getCampaigns();
+let COUPONS = KaboolStore.getCoupons();
+
+function openCampaignModal() {
+  let modal = document.getElementById("cmp-modal");
+  if (modal) modal.remove();
+  modal = document.createElement("div");
+  modal.id = "cmp-modal";
+  modal.className = "stitch-modal-backdrop";
+  modal.innerHTML = `
+    <form id="cmp-form" class="w-full max-w-md rounded-2xl bg-surface-container border border-outline-variant p-6 flex flex-col gap-3.5 shadow-2xl">
+      <div class="flex justify-between items-center"><h3 class="font-headline-sm text-on-surface">Create Campaign</h3><button type="button" id="close-cmp" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button></div>
+      <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Campaign Title<input id="cmp-title" required placeholder="Eid Smart Deals" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface"/></label>
+      <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Offer Description<input id="cmp-desc" required placeholder="20% OFF chargers & smart home" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface"/></label>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Status<select id="cmp-st" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface"><option>Live</option><option>Active</option><option>Scheduled</option></select></label>
+        <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Schedule / End<input id="cmp-end" required value="Ends in 5d 00h" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface"/></label>
+      </div>
+      <button type="submit" class="mt-1 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-semibold hover:bg-primary">Launch Campaign</button>
+    </form>`;
+  document.body.appendChild(modal);
+  modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
+  document.getElementById("close-cmp").onclick = () => modal.remove();
+  document.getElementById("cmp-form").onsubmit = (e) => {
+    e.preventDefault();
+    const st = document.getElementById("cmp-st").value;
+    const barMap = { Live: "bg-primary-container", Active: "bg-secondary", Scheduled: "bg-tertiary" };
+    CAMPAIGNS.unshift({
+      id: Date.now(),
+      title: document.getElementById("cmp-title").value.trim(),
+      desc: document.getElementById("cmp-desc").value.trim(),
+      status: st,
+      revenue: 0,
+      ends: document.getElementById("cmp-end").value.trim(),
+      progress: st === "Live" ? 30 : 12,
+      bar: barMap[st] || barMap.Active
+    });
+    KaboolStore.saveCampaigns(CAMPAIGNS);
+    modal.remove();
+    window.__redrawMarketing();
+    showToast("Campaign launched!");
+  };
 }
+
 function openCouponModal() {
   let modal = document.getElementById("cpn-modal");
   if (modal) modal.remove();
@@ -34,17 +64,17 @@ function openCouponModal() {
   modal.id = "cpn-modal";
   modal.className = "stitch-modal-backdrop";
   modal.innerHTML = `
-    <form id="cpn-form" class="w-full max-w-md rounded-2xl bg-surface-container border border-outline-variant p-6 flex flex-col gap-4 shadow-2xl">
+    <form id="cpn-form" class="w-full max-w-md rounded-2xl bg-surface-container border border-outline-variant p-6 flex flex-col gap-3.5 shadow-2xl">
       <div class="flex justify-between items-center"><h3 class="font-headline-sm text-on-surface">Create Coupon</h3><button type="button" id="close-cpn" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button></div>
       <div class="grid grid-cols-2 gap-3">
-        <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Code<input id="cpn-code" required value="KABOOL10" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface uppercase"/></label>
+        <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Code<input id="cpn-code" required value="KAABOOL10" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface uppercase"/></label>
         <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Discount<input id="cpn-disc" required value="10% Off" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface"/></label>
       </div>
       <div class="grid grid-cols-2 gap-3">
         <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Min Order<input id="cpn-min" required value="$50" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface"/></label>
         <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Expiry<input id="cpn-exp" required value="Dec 31, 2027" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface"/></label>
       </div>
-      <button type="submit" class="mt-2 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-semibold hover:bg-primary">Launch Coupon</button>
+      <button type="submit" class="mt-1 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-semibold hover:bg-primary">Launch Coupon</button>
     </form>`;
   document.body.appendChild(modal);
   modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
@@ -53,55 +83,83 @@ function openCouponModal() {
     e.preventDefault();
     const code = document.getElementById("cpn-code").value.trim().toUpperCase();
     COUPONS.unshift([code, document.getElementById("cpn-disc").value.trim(), "0 / 500", document.getElementById("cpn-min").value.trim(), "$0", document.getElementById("cpn-exp").value.trim(), "Active", "bg-primary/15 text-primary", true]);
-    localStorage.setItem("kabool_stitch_coupons", JSON.stringify(COUPONS));
+    KaboolStore.saveCoupons(COUPONS);
     modal.remove();
     window.__redrawMarketing();
     showToast(`Coupon ${code} created!`);
   };
 }
+
 renderStitchShell("marketing", "Marketing & Campaigns", (root) => {
+  const esc = KaboolStore.esc;
+  const stCls = { Live: "bg-primary/15 text-primary", Active: "bg-secondary/15 text-secondary", Scheduled: "bg-tertiary/15 text-tertiary" };
   function draw() {
-  root.innerHTML = `
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div><h1 class="font-headline-lg text-on-surface">Marketing &amp; Campaigns</h1><p class="text-on-surface-variant text-sm mt-1">Launch promotions, discount coupons, flash sales, and measure campaign ROI.</p></div>
-      <div class="flex gap-3">
-        <button onclick="showToast('Campaign wizard opened')" class="px-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant text-sm font-medium hover:bg-surface-container-high">Create Campaign</button>
-        <button onclick="openCouponModal()" class="px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed text-sm font-semibold emerald-glow hover:bg-primary">+ Create Coupon</button>
+    CAMPAIGNS = KaboolStore.getCampaigns();
+    COUPONS = KaboolStore.getCoupons();
+    const activeCpns = COUPONS.filter(c => c[8]).length;
+    root.innerHTML = `
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div><h1 class="font-headline-lg text-on-surface">Marketing &amp; Campaigns</h1><p class="text-on-surface-variant text-sm mt-1">Launch promotions, discount coupons, flash sales, and measure campaign ROI.</p></div>
+        <div class="flex gap-3">
+          <button onclick="openCampaignModal()" class="px-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant text-sm font-medium hover:bg-surface-container-high">Create Campaign</button>
+          <button onclick="openCouponModal()" class="px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed text-sm font-semibold emerald-glow hover:bg-primary">+ Create Coupon</button>
+        </div>
       </div>
-    </div>
-    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter">
-      ${[["Active Campaigns","6","2 Flash Sales live","card-emerald-glow","campaign","text-primary"],["Coupon Revenue","$18,450","↑ 22.4% vs last month","card-secondary-glow","payments","text-secondary"],["Redemptions","1,428","14% conversion","card-tertiary-glow","confirmation_number","text-tertiary"],["Marketing ROI","4.8x","↑ 0.6x improvement","card-amber-glow","trending_up","text-error"]].map(([l,v,s,g,ic,tc])=>`
-        <div class="rounded-2xl border border-outline-variant ${g} p-5 flex items-center justify-between">
-          <div><span class="text-xs text-on-surface-variant">${l}</span><div class="font-headline-md text-on-surface tabular-nums mt-1">${v}</div><span class="text-xs text-primary mt-1 inline-block">${s}</span></div>
-          <div class="w-11 h-11 rounded-xl bg-surface-container-high flex items-center justify-center ${tc}"><span class="material-symbols-outlined">${ic}</span></div>
-        </div>`).join("")}
-    </section>
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-      ${[["Summer Tech Flash Sale","25% OFF Audio & Wearables","Live","bg-primary/15 text-primary","$9,420","Ends in 2d 14h",74,"bg-primary-container"],["Back to Work Laptops","Free USB-C Hub bundle","Active","bg-secondary/15 text-secondary","$6,180","Ends in 6d 04h",58,"bg-secondary"],["Weekend Smart Home","15% OFF LED & Plugs","Scheduled","bg-tertiary/15 text-tertiary","Target $5,000","Starts Fri 12 PM",22,"bg-tertiary"]].map(([t,d,st,sc,rev,end,p,b])=>`
-        <div class="rounded-2xl border border-outline-variant bg-surface-container p-5 flex flex-col gap-3">
-          <div class="flex justify-between items-start"><h3 class="font-title-md text-on-surface">${t}</h3><span class="px-2.5 py-0.5 rounded-full ${sc} font-label-sm">${st}</span></div>
-          <p class="text-xs text-on-surface-variant">${d}</p>
-          <div class="flex justify-between text-xs mt-1"><span class="font-semibold text-on-surface tabular-nums">${rev}</span><span class="text-on-surface-variant">${end}</span></div>
-          <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full ${b} rounded-full" style="width:${p}%"></div></div>
-        </div>`).join("")}
-    </section>
-    <section class="rounded-2xl border border-outline-variant bg-surface-container overflow-hidden">
-      <div class="p-5 border-b border-outline-variant flex justify-between items-center"><h2 class="font-headline-sm text-on-surface">Discount Coupons</h2></div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
-        <thead><tr class="border-b border-outline-variant text-on-surface-variant font-label-sm"><th class="py-3 px-4">Code</th><th class="py-3 px-3">Discount</th><th class="py-3 px-3">Usage</th><th class="py-3 px-3">Min Order</th><th class="py-3 px-3">Impact</th><th class="py-3 px-3">Expiry</th><th class="py-3 px-3">Status</th><th class="py-3 px-4 text-right">Active</th></tr></thead>
-        <tbody class="divide-y divide-outline-variant/50 text-sm">
-          ${COUPONS.map(([code,disc,use,min,imp,exp,st,sc,on],idx)=>`<tr class="hover:bg-surface-container-high/50">
-            <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg bg-primary/15 border border-primary/30 text-primary font-mono text-xs font-bold">${code}</span></td>
-            <td class="py-3 px-3 font-medium">${disc}</td>
-            <td class="py-3 px-3 tabular-nums text-on-surface-variant">${use}</td>
-            <td class="py-3 px-3 tabular-nums">${min}</td>
-            <td class="py-3 px-3 tabular-nums font-semibold">${imp}</td>
-            <td class="py-3 px-3 text-on-surface-variant">${exp}</td>
-            <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full ${sc} font-label-sm">${st}</span></td>
-            <td class="py-3 px-4 text-right"><label class="relative inline-flex items-center cursor-pointer"><input ${on?'checked':''} onchange="COUPONS[${idx}][8]=this.checked;localStorage.setItem('kabool_stitch_coupons',JSON.stringify(COUPONS));showToast('${code} '+(this.checked?'enabled':'paused'))" class="sr-only peer" type="checkbox"/><div class="w-9 h-5 bg-surface-container-high rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div></label></td>
-          </tr>`).join("")}
-        </tbody></table></div>
-    </section>`;
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter">
+        ${[["Active Campaigns", CAMPAIGNS.length, `${activeCpns} active coupons`, "card-emerald-glow", "campaign", "text-primary"],["Coupon Revenue","$18,450","↑ 22.4% vs last month","card-secondary-glow","payments","text-secondary"],["Redemptions","1,428","14% conversion","card-tertiary-glow","confirmation_number","text-tertiary"],["Marketing ROI","4.8x","↑ 0.6x improvement","card-amber-glow","trending_up","text-error"]].map(([l,v,s,g,ic,tc])=>`
+          <div class="rounded-2xl border border-outline-variant ${g} p-5 flex items-center justify-between">
+            <div><span class="text-xs text-on-surface-variant">${l}</span><div class="font-headline-md text-on-surface tabular-nums mt-1">${v}</div><span class="text-xs text-primary mt-1 inline-block">${s}</span></div>
+            <div class="w-11 h-11 rounded-xl bg-surface-container-high flex items-center justify-center ${tc}"><span class="material-symbols-outlined">${ic}</span></div>
+          </div>`).join("")}
+      </section>
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        ${CAMPAIGNS.map(c=>`
+          <div class="rounded-2xl border border-outline-variant bg-surface-container p-5 flex flex-col gap-3">
+            <div class="flex justify-between items-start gap-2"><h3 class="font-title-md text-on-surface">${esc(c.title)}</h3><span class="px-2.5 py-0.5 rounded-full ${stCls[c.status]||stCls.Active} font-label-sm shrink-0">${esc(c.status)}</span></div>
+            <p class="text-xs text-on-surface-variant">${esc(c.desc)}</p>
+            <div class="flex justify-between text-xs mt-1"><span class="font-semibold text-on-surface tabular-nums">${c.revenue > 0 ? KaboolStore.formatPrice(c.revenue) : "Target $5,000"}</span><span class="text-on-surface-variant">${esc(c.ends)}</span></div>
+            <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full ${c.bar} rounded-full" style="width:${c.progress}%"></div></div>
+          </div>`).join("")}
+      </section>
+      <section class="rounded-2xl border border-outline-variant bg-surface-container overflow-hidden">
+        <div class="p-5 border-b border-outline-variant flex justify-between items-center"><h2 class="font-headline-sm text-on-surface">Discount Coupons</h2><span class="text-xs text-on-surface-variant tabular-nums">${COUPONS.length} coupons</span></div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+          <thead><tr class="border-b border-outline-variant text-on-surface-variant font-label-sm"><th class="py-3 px-4">Code</th><th class="py-3 px-3">Discount</th><th class="py-3 px-3">Usage</th><th class="py-3 px-3">Min Order</th><th class="py-3 px-3">Impact</th><th class="py-3 px-3">Expiry</th><th class="py-3 px-3">Status</th><th class="py-3 px-4 text-right">Action</th></tr></thead>
+          <tbody class="divide-y divide-outline-variant/50 text-sm">
+            ${COUPONS.map(([code,disc,use,min,imp,exp,st,sc,on],idx)=>`<tr class="hover:bg-surface-container-high/50">
+              <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg bg-primary/15 border border-primary/30 text-primary font-mono text-xs font-bold">${esc(code)}</span></td>
+              <td class="py-3 px-3 font-medium">${esc(disc)}</td>
+              <td class="py-3 px-3 tabular-nums text-on-surface-variant">${esc(use)}</td>
+              <td class="py-3 px-3 tabular-nums">${esc(min)}</td>
+              <td class="py-3 px-3 tabular-nums font-semibold">${esc(imp)}</td>
+              <td class="py-3 px-3 text-on-surface-variant">${esc(exp)}</td>
+              <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full ${sc} font-label-sm">${esc(st)}</span></td>
+              <td class="py-3 px-4 text-right flex items-center justify-end gap-2">
+                <label class="relative inline-flex items-center cursor-pointer"><input data-cpn-toggle="${idx}" ${on?'checked':''} class="sr-only peer" type="checkbox"/><div class="w-9 h-5 bg-surface-container-high rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div></label>
+                <button data-cpn-del="${idx}" title="Delete" class="p-1 rounded-lg text-error hover:bg-error/15"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+              </td>
+            </tr>`).join("")}
+          </tbody></table></div>
+      </section>`;
+
+    root.querySelectorAll("[data-cpn-toggle]").forEach(cb => cb.onchange = () => {
+      const i = Number(cb.dataset.cpnToggle);
+      COUPONS[i][8] = cb.checked;
+      COUPONS[i][6] = cb.checked ? "Active" : "Paused";
+      COUPONS[i][7] = cb.checked ? "bg-primary/15 text-primary" : "bg-secondary/15 text-secondary";
+      KaboolStore.saveCoupons(COUPONS);
+      draw();
+      showToast(`${COUPONS[i][0]} ${cb.checked ? "enabled" : "paused"}`);
+    });
+    root.querySelectorAll("[data-cpn-del]").forEach(btn => btn.onclick = () => {
+      const i = Number(btn.dataset.cpnDel);
+      const removed = COUPONS[i]?.[0];
+      COUPONS.splice(i, 1);
+      KaboolStore.saveCoupons(COUPONS);
+      draw();
+      showToast(`Deleted ${removed}`);
+    });
+    window.reapplyStitchLang?.();
   }
   window.__redrawMarketing = draw;
   draw();

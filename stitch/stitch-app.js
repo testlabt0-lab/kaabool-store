@@ -138,30 +138,106 @@
     { id: 8, sku: "KB-ACC-210", name: "USB-C 7-in-1 Aluminum Hub", category: "Accessories", price: 50.00, oldPrice: null, rating: 4.7, reviews: 203, stock: 63, active: true, img: "../assets/products/hub.jpg" },
   ];
 
+  const DEFAULT_CUSTOMERS = [
+    { name: "Ahmed Al-Mansoori", initials: "AA", email: "ahmed.m@example.com", phone: "+966 50 123 4567", city: "Riyadh, KSA", seg: "VIP", cls: "bg-secondary/15 text-secondary", orders: 18, spent: 3420.00, pts: 3420, last: "2h ago" },
+    { name: "Sara Mohammed", initials: "SM", email: "sara.m@example.com", phone: "+966 55 882 1104", city: "Jeddah, KSA", seg: "Returning", cls: "bg-primary/15 text-primary", orders: 9, spent: 1245.50, pts: 1245, last: "5h ago" },
+    { name: "Mohamed Ali", initials: "MA", email: "m.ali@example.com", phone: "+966 54 209 3310", city: "Dammam, KSA", seg: "VIP", cls: "bg-secondary/15 text-secondary", orders: 14, spent: 2890.00, pts: 2890, last: "Yesterday" },
+    { name: "Fatima Hassan", initials: "FH", email: "fatima.h@example.com", phone: "+966 56 441 7721", city: "Riyadh, KSA", seg: "Returning", cls: "bg-primary/15 text-primary", orders: 7, spent: 980.00, pts: 980, last: "2 days ago" },
+    { name: "Yousef Ahmed", initials: "YA", email: "yousef.a@example.com", phone: "+966 59 712 4090", city: "Makkah, KSA", seg: "New", cls: "bg-tertiary/15 text-tertiary", orders: 1, spent: 89.75, pts: 90, last: "3 days ago" },
+    { name: "Noura Al-Harbi", initials: "NA", email: "noura.h@example.com", phone: "+966 53 310 9982", city: "Madinah, KSA", seg: "At Risk", cls: "bg-error/15 text-error", orders: 4, spent: 540.00, pts: 540, last: "28 days ago" }
+  ];
+
+  const DEFAULT_SUPPLIERS = [
+    { id: 1, initials: "GT", name: "GulfTech Distribution", city: "Dubai, UAE", status: "Preferred", category: "Laptops & PCs", skus: 420, leadDays: 4, onTime: 97, rating: 4.9, email: "orders@gulftech.ae" },
+    { id: 2, initials: "AA", name: "Apex Audio Electronics", city: "Shenzhen, CN", status: "Active", category: "Audio & Wearables", skus: 285, leadDays: 7, onTime: 93, rating: 4.7, email: "sales@apexaudio.cn" },
+    { id: 3, initials: "VC", name: "VoltCore Power Systems", city: "Riyadh, KSA", status: "Preferred", category: "Power & Cables", skus: 190, leadDays: 2, onTime: 98, rating: 4.9, email: "supply@voltcore.sa" },
+    { id: 4, initials: "NS", name: "NovaSmart Home Ltd.", city: "Singapore, SG", status: "Active", category: "Smart Home", skus: 154, leadDays: 6, onTime: 91, rating: 4.6, email: "po@novasmart.sg" },
+    { id: 5, initials: "CA", name: "Crescent Accessories Co.", city: "Amman, JO", status: "Active", category: "Accessories", skus: 310, leadDays: 5, onTime: 95, rating: 4.8, email: "trade@crescent-acc.jo" },
+    { id: 6, initials: "MD", name: "Meridian Display Tech", city: "Seoul, KR", status: "Review", category: "Laptops & PCs", skus: 96, leadDays: 9, onTime: 86, rating: 4.3, email: "export@meridian-dt.kr" }
+  ];
+
+  const DEFAULT_POS = [
+    { id: "PO-2091", supplier: "VoltCore Power Systems", item: "GaN 140W Fast Wall Charger", qty: 80, total: 2480.00, eta: "Jul 04, 2025", status: "Sent" },
+    { id: "PO-2090", supplier: "Apex Audio Electronics", item: "Kabool Studio Pro ANC Headphones", qty: 40, total: 4600.00, eta: "Jul 08, 2025", status: "Sent" },
+    { id: "PO-2089", supplier: "Crescent Accessories Co.", item: "Mechanical RGB Keyboard Pro", qty: 35, total: 2975.00, eta: "Jul 06, 2025", status: "Draft" }
+  ];
+
+  const DEFAULT_CAMPAIGNS = [
+    { id: 1, title: "Summer Tech Flash Sale", desc: "25% OFF Audio & Wearables", status: "Live", revenue: 9420, ends: "Ends in 2d 14h", progress: 74, bar: "bg-primary-container" },
+    { id: 2, title: "Back to Work Laptops", desc: "Free USB-C Hub bundle", status: "Active", revenue: 6180, ends: "Ends in 6d 04h", progress: 58, bar: "bg-secondary" },
+    { id: 3, title: "Weekend Smart Home", desc: "15% OFF LED & Plugs", status: "Scheduled", revenue: 0, ends: "Starts Fri 12 PM", progress: 22, bar: "bg-tertiary" }
+  ];
+
+  const DEFAULT_COUPONS = [
+    ["KABOOL25", "25% Off", "412 / 500", "$100", "$8,420", "Jul 05, 2025", "Active", "bg-primary/15 text-primary", true],
+    ["WELCOME15", "15% Off", "628 / 1,000", "$50", "$5,210", "No Expiry", "Active", "bg-primary/15 text-primary", true],
+    ["FREESHIP", "Free Shipping", "290 / 500", "$75", "$3,180", "Jul 12, 2025", "Active", "bg-primary/15 text-primary", true],
+    ["FLASH50", "$50 Off", "98 / 100", "$300", "$1,640", "Jun 30, 2025", "Ending Soon", "bg-secondary/15 text-secondary", true],
+    ["SPRING10", "10% Off", "500 / 500", "$40", "$2,950", "May 31, 2025", "Expired", "bg-error/15 text-error", false]
+  ];
+
+  const DEFAULT_INTEGRATIONS = [
+    { key: "saleor", name: "Saleor GraphQL 3.23", desc: "Headless e-commerce core API & inventory engine", icon: "api", status: "Configured", enabled: true },
+    { key: "stripe", name: "Mada / Visa / Mastercard", desc: "Direct bank & card payments via Stripe", icon: "credit_card", status: "Connected", enabled: true },
+    { key: "applepay", name: "Apple Pay Express", desc: "One-tap biometric checkout for iOS/macOS", icon: "smartphone", status: "Connected", enabled: true },
+    { key: "tabby", name: "Tabby BNPL", desc: "Split purchases in 4 interest-free payments", icon: "calendar_month", status: "Connected", enabled: true },
+    { key: "shipping", name: "Aramex / DHL Express", desc: "Automated shipping labels & live tracking", icon: "local_shipping", status: "Ready", enabled: false },
+    { key: "whatsapp", name: "WhatsApp Business", desc: "Instant order & shipment notifications", icon: "chat", status: "Connected", enabled: true }
+  ];
+
+  const DEFAULT_SETTINGS = {
+    name: "KAABOOL Electronics & Electrical Store",
+    tagline: "Smart Store .. Smarter Choice",
+    email: "support@kaabool.store",
+    phone: "+966 11 456 7890"
+  };
+
+  function readList(key, fallback) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      return Array.isArray(saved) ? saved : fallback.slice();
+    } catch (_) {
+      return fallback.slice();
+    }
+  }
+
+  // Official geometric K monogram SVG (matches assets/brand/)
+  const KAABOOL_K_SVG = `<svg class="stitch-k-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M16 14L28 4H34V82L20 96H16V14Z" fill="var(--logo-primary)"/>
+    <path d="M40 46L76 4H96L40 68V46Z" fill="var(--logo-primary)"/>
+    <path d="M54 64L68 48L96 96H74L54 64Z" fill="var(--logo-accent)"/>
+  </svg>`;
+
   // Public Store Helper
   window.KaboolStore = {
-    getOrders() {
+    esc(v) {
+      return String(v ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    },
+    getOrders() { return readList("kabool_stitch_orders", DEFAULT_ORDERS); },
+    saveOrders(list) { localStorage.setItem("kabool_stitch_orders", JSON.stringify(list)); },
+    getProducts() { return readList("kabool_stitch_products", DEFAULT_PRODUCTS); },
+    saveProducts(list) { localStorage.setItem("kabool_stitch_products", JSON.stringify(list)); },
+    getCustomers() { return readList("kabool_stitch_customers", DEFAULT_CUSTOMERS); },
+    saveCustomers(list) { localStorage.setItem("kabool_stitch_customers", JSON.stringify(list)); },
+    getSuppliers() { return readList("kabool_stitch_suppliers", DEFAULT_SUPPLIERS); },
+    saveSuppliers(list) { localStorage.setItem("kabool_stitch_suppliers", JSON.stringify(list)); },
+    getPurchaseOrders() { return readList("kabool_stitch_pos", DEFAULT_POS); },
+    savePurchaseOrders(list) { localStorage.setItem("kabool_stitch_pos", JSON.stringify(list)); },
+    getCampaigns() { return readList("kabool_stitch_campaigns", DEFAULT_CAMPAIGNS); },
+    saveCampaigns(list) { localStorage.setItem("kabool_stitch_campaigns", JSON.stringify(list)); },
+    getCoupons() { return readList("kabool_stitch_coupons", DEFAULT_COUPONS); },
+    saveCoupons(list) { localStorage.setItem("kabool_stitch_coupons", JSON.stringify(list)); },
+    getIntegrations() { return readList("kabool_stitch_integrations", DEFAULT_INTEGRATIONS); },
+    saveIntegrations(list) { localStorage.setItem("kabool_stitch_integrations", JSON.stringify(list)); },
+    getSettings() {
       try {
-        const saved = JSON.parse(localStorage.getItem("kabool_stitch_orders"));
-        return Array.isArray(saved) && saved.length ? saved : DEFAULT_ORDERS;
+        const s = JSON.parse(localStorage.getItem("kabool_stitch_settings"));
+        return s && typeof s === "object" ? { ...DEFAULT_SETTINGS, ...s } : { ...DEFAULT_SETTINGS };
       } catch (_) {
-        return DEFAULT_ORDERS;
+        return { ...DEFAULT_SETTINGS };
       }
     },
-    saveOrders(list) {
-      localStorage.setItem("kabool_stitch_orders", JSON.stringify(list));
-    },
-    getProducts() {
-      try {
-        const saved = JSON.parse(localStorage.getItem("kabool_stitch_products"));
-        return Array.isArray(saved) && saved.length ? saved : DEFAULT_PRODUCTS;
-      } catch (_) {
-        return DEFAULT_PRODUCTS;
-      }
-    },
-    saveProducts(list) {
-      localStorage.setItem("kabool_stitch_products", JSON.stringify(list));
-    },
+    saveSettings(obj) { localStorage.setItem("kabool_stitch_settings", JSON.stringify(obj)); },
     formatPrice(n) {
       return "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     },
@@ -262,8 +338,9 @@
     ) || null;
   }
 
-  // Common UI string map for Arabic RTL mode (exact original preserved in dataset.origText)
+  // Common UI string map for Arabic RTL mode across ALL 10 pages
   const AR_PHRASES = {
+    "KABOOL": "كعبول",
     "Welcome Back,": "مرحبًا بعودتك،",
     "Admin!": "أيها المدير!",
     "Here's what's happening with your store today.": "إليك ما يحدث في متجرك اليوم.",
@@ -282,9 +359,19 @@
     "vs last period": "مقارنة بالفترة السابقة",
     "Last 30 Days": "آخر 30 يومًا",
     "Add Product": "إضافة منتج",
+    "+ Add Customer": "+ إضافة عميل",
     "Add Customer": "إضافة عميل",
+    "+ Add Supplier": "+ إضافة مورد",
+    "Add Supplier": "إضافة مورد",
+    "+ Create Coupon": "+ إنشاء كوبون",
     "Create Coupon": "إنشاء كوبون",
+    "Create Campaign": "إنشاء حملة",
+    "New Purchase Order": "أمر شراء جديد",
+    "Create PO": "أمر شراء",
+    "View Catalog": "عرض الكتالوج",
     "View Reports": "عرض التقارير",
+    "View Orders": "عرض الطلبات",
+    "Send Message": "إرسال رسالة",
     "Upgrade Your Store": "طوّر متجرك",
     "Unlock more features with KABOOL Pro": "افتح المزيد من الميزات مع كعبول برو",
     "Upgrade Now →": "ترقية الآن ←",
@@ -299,12 +386,100 @@
     "Products & Inventory": "المنتجات والمخزون",
     "Orders Management": "إدارة الطلبات",
     "Customers": "العملاء",
+    "Manage customer profiles, loyalty tiers, lifetime value, and purchase history.": "إدارة ملفات العملاء ومستويات الولاء والقيمة الشرائية وسجل الطلبات.",
+    "Active Buyers": "المشترون النشطون",
+    "VIP Members": "أعضاء VIP",
+    "Avg. Lifetime Value": "متوسط القيمة الدائمة",
+    "Segment": "الفئة",
+    "Orders": "الطلبات",
+    "Total Spent": "إجمالي الإنفاق",
+    "Last Active": "آخر نشاط",
     "Suppliers": "الموردون",
+    "Manage electronics distributors, purchase orders, lead times, and vendor ratings.": "إدارة موردي الإلكترونيات وأوامر الشراء ومواعيد التسليم وتقييمات الشركاء.",
+    "Active Suppliers": "الموردون النشطون",
+    "Open POs": "أوامر الشراء المفتوحة",
+    "Open Purchase Orders": "أوامر الشراء المفتوحة",
+    "Avg. Lead Time": "متوسط مدة التوريد",
+    "On-Time Rate": "الالتزام بالموعد",
+    "Preferred": "مفضّل",
+    "Active": "نشط",
+    "Review": "قيد المراجعة",
+    "Products": "المنتجات",
+    "Lead Time": "مدة التوريد",
+    "On-Time": "الالتزام",
     "Inventory Control": "مراقبة المخزون",
+    "Monitor warehouse stock levels, low-stock alerts, and live stock movements.": "متابعة مستويات المخزون في المستودعات وتنبيهات النقص وحركة البضائع.",
+    "Stock Audit": "جرد المخزون",
+    "+ Adjust Stock": "+ تعديل المخزون",
+    "Total Units": "إجمالي الوحدات",
+    "Inventory Value": "قيمة المخزون",
+    "Stock In vs Stock Out": "الوارد مقابل الصادر",
+    "Stock In": "وارد",
+    "Stock Out": "صادر",
+    "Warehouse Utilization": "إشغال المستودعات",
+    "Low Stock & Reorder Queue": "قائمة نقص المخزون وإعادة الطلب",
+    "Product": "المنتج",
+    "Warehouse": "المستودع",
+    "Available": "المتاح",
+    "Min Level": "الحد الأدنى",
+    "Health": "الحالة الصحية",
+    "Action": "الإجراء",
+    "Reorder": "إعادة طلب",
+    "Low Stock": "مخزون منخفض",
+    "Critical": "حرج",
     "Marketing & Campaigns": "التسويق والحملات",
+    "Launch promotions, discount coupons, flash sales, and measure campaign ROI.": "إطلاق العروض وكوبونات الخصم والتخفيضات السريعة وقياس عائد الحملات.",
+    "Active Campaigns": "الحملات النشطة",
+    "Coupon Revenue": "مبيعات الكوبونات",
+    "Redemptions": "عمليات الاستخدام",
+    "Marketing ROI": "عائد التسويق",
+    "Discount Coupons": "كوبونات الخصم",
+    "Code": "الرمز",
+    "Discount": "الخصم",
+    "Usage": "الاستخدام",
+    "Min Order": "أقل طلب",
+    "Impact": "الأثر",
+    "Expiry": "الانتهاء",
+    "Ending Soon": "ينتهي قريبًا",
+    "Expired": "منتهي",
+    "Scheduled": "مجدول",
+    "Live": "مباشر",
     "Reports & Analytics": "التقارير والتحليلات",
+    "Deep insights into revenue, margins, category performance, and regional sales.": "تحليلات عميقة للإيرادات والهوامش وأداء الفئات والمبيعات حسب المنطقة.",
+    "Schedule Report": "جدولة تقرير",
+    "Export PDF": "تصدير PDF",
+    "Gross Revenue": "إجمالي الإيرادات",
+    "Net Profit": "صافي الربح",
+    "Avg. Order Value": "متوسط قيمة الطلب",
+    "Return Rate": "معدل الإرجاع",
+    "Revenue & Profit Trend": "اتجاه الإيرادات والأرباح",
+    "Sales by Category": "المبيعات حسب الفئة",
+    "Top Selling Products": "المنتجات الأكثر مبيعًا",
+    "Top Regions & Cities": "أعلى المناطق والمدن",
     "Store Settings": "إعدادات المتجر",
+    "Configure store identity, payments, Saleor GraphQL API, and theme preferences.": "تهيئة هوية المتجر وبوابات الدفع وربط Saleor GraphQL API والمظهر.",
+    "Discard": "تراجع",
+    "Save Changes": "حفظ التغييرات",
+    "Store Identity & Branding": "هوية المتجر والعلامة التجارية",
+    "Store Name": "اسم المتجر",
+    "Tagline": "الشعار النصي",
+    "Support Email": "بريد الدعم",
+    "Support Phone": "هاتف الدعم",
+    "Saleor GraphQL API Connection": "اتصال Saleor GraphQL API",
+    "API Endpoint": "رابط الخادم",
+    "Channel": "القناة",
+    "Save & Test API": "حفظ واختبار الاتصال",
+    "Theme & Language": "المظهر واللغة",
+    "Help & Support": "الدعم والمساعدة",
+    "24/7 Support": "دعم على مدار الساعة",
     "Integrations": "التكاملات",
+    "Connect payment gateways, shipping carriers, messaging, and your Saleor API.": "ربط بوابات الدفع وشركات الشحن والرسائل وواجهة Saleor API.",
+    "Configure API": "تهيئة API",
+    "Connected": "متصل",
+    "Configured": "مُهيّأ",
+    "Ready": "جاهز",
+    "Paused": "متوقف مؤقتًا",
+    "Manage →": "إدارة ←",
     "Super Admin": "مدير عام",
     "Export CSV": "تصدير CSV",
     "Import CSV": "تصدير CSV",
@@ -315,6 +490,22 @@
     "In Stock": "متوفر",
     "Low Stock Alerts": "تنبيهات نقص المخزون",
     "Out of Stock": "نفد من المخزون",
+    "All": "الكل",
+    "Draft": "مسودة",
+    "Sent": "تم الإرسال",
+    "Received": "تم الاستلام",
+    "Supplier": "المورد",
+    "Item": "الصنف",
+    "Qty": "الكمية",
+    "Total": "الإجمالي",
+    "ETA": "تاريخ الوصول",
+    "Edit": "تعديل",
+    "Delete": "حذف",
+    "Filter": "تصفية",
+    "Advance": "تحديث الحالة",
+    "Received": "تم الاستلام",
+    "Adjust Stock": "تعديل المخزون",
+    "Save Changes": "حفظ التغييرات",
   };
 
   function translateTextNodes(lang) {
@@ -347,11 +538,21 @@
         }
       }
     });
-    // Search placeholder
+    // Search placeholders (header + page search bars)
     document.querySelectorAll("header input[type='text']").forEach(inp => {
       if (!inp.dataset.origPh) inp.dataset.origPh = inp.placeholder;
       inp.placeholder = lang === "ar" ? "ابحث عن أي شيء..." : inp.dataset.origPh;
     });
+    const supInp = document.getElementById("sup-search");
+    if (supInp) {
+      if (!supInp.dataset.origPh) supInp.dataset.origPh = supInp.placeholder;
+      supInp.placeholder = lang === "ar" ? "ابحث عن مورد بالاسم أو المدينة أو الفئة..." : supInp.dataset.origPh;
+    }
+    const custInp = document.getElementById("cust-search");
+    if (custInp) {
+      if (!custInp.dataset.origPh) custInp.dataset.origPh = custInp.placeholder;
+      custInp.placeholder = lang === "ar" ? "ابحث عن عميل بالاسم أو البريد أو المدينة..." : custInp.dataset.origPh;
+    }
   }
 
   // Language & Direction (EN LTR <-> AR RTL)
@@ -375,6 +576,9 @@
         el.textContent = lang === "ar" ? "متجر الإلكترونيات والكهربائيات" : "Electronics & Electrical Store";
       }
     });
+    document.querySelectorAll("[data-brand-word]").forEach(el => {
+      el.textContent = lang === "ar" ? "كعبول" : "KAABOOL";
+    });
 
     // Update language button text
     document.querySelectorAll("header button").forEach(btn => {
@@ -387,6 +591,31 @@
     translateTextNodes(lang);
   }
   window.setStitchLang = applyLang;
+  window.reapplyStitchLang = function () {
+    const lang = localStorage.getItem("kabool_stitch_lang") || "en";
+    if (lang === "ar") translateTextNodes("ar");
+  };
+
+  // Inject official geometric K monogram & KAABOOL wordmark across ALL 10 pages
+  function applyBrandMark() {
+    const brandTile = document.querySelector("#sidebar div.w-10.h-10");
+    if (brandTile && !brandTile.querySelector("svg.stitch-k-mark")) {
+      brandTile.className = "w-10 h-10 rounded-xl bg-primary-container/15 border border-primary/35 flex items-center justify-center emerald-glow shrink-0";
+      brandTile.innerHTML = KAABOOL_K_SVG;
+    }
+    const wordmark = document.querySelector("#sidebar span.font-headline-md");
+    if (wordmark && (wordmark.textContent.trim() === "KABOOL" || wordmark.textContent.trim() === "KAABOOL")) {
+      wordmark.dataset.brandWord = "1";
+      wordmark.textContent = (localStorage.getItem("kabool_stitch_lang") === "ar") ? "كعبول" : "KAABOOL";
+    }
+    // Also align hero right-side brand wordmark if on dashboard.html
+    document.querySelectorAll("main span.font-headline-md").forEach(el => {
+      if (el.textContent.trim() === "KABOOL") {
+        el.dataset.brandWord = "1";
+        el.textContent = (localStorage.getItem("kabool_stitch_lang") === "ar") ? "كعبول" : "KAABOOL";
+      }
+    });
+  }
 
   // Wire Sidebar Links automatically by clean label span (never tripped up by Material icon ligature text)
   function wireNavigation() {
@@ -588,6 +817,7 @@
 
   // Boot on DOMContentLoaded
   document.addEventListener("DOMContentLoaded", () => {
+    applyBrandMark();
     wireNavigation();
     wireHeaderControls();
     applyTheme(localStorage.getItem("kabool_stitch_theme") || "dark");

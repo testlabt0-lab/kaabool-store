@@ -30,11 +30,15 @@ window.renderStitchShell = function (activeKey, pageTitle, renderBody) {
       <div class="flex flex-col justify-between h-full px-space-md py-space-lg">
         <div class="flex flex-col gap-space-lg overflow-y-auto pr-1">
           <div class="flex items-center gap-3 px-2 cursor-pointer" onclick="location.href='dashboard.html'">
-            <div class="w-10 h-10 rounded-xl bg-primary-container/20 border border-primary/30 flex items-center justify-center emerald-glow shrink-0">
-              <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">shopping_cart</span>
+            <div class="w-10 h-10 rounded-xl bg-primary-container/15 border border-primary/35 flex items-center justify-center emerald-glow shrink-0">
+              <svg class="stitch-k-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M16 14L28 4H34V82L20 96H16V14Z" fill="var(--logo-primary)"/>
+                <path d="M40 46L76 4H96L40 68V46Z" fill="var(--logo-primary)"/>
+                <path d="M54 64L68 48L96 96H74L54 64Z" fill="var(--logo-accent)"/>
+              </svg>
             </div>
             <div class="flex flex-col">
-              <span class="font-headline-md text-headline-md text-on-surface tracking-tight leading-none">KABOOL</span>
+              <span class="font-headline-md text-headline-md text-on-surface tracking-tight leading-none" data-brand-word>KAABOOL</span>
               <span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Electronics &amp; Electrical Store</span>
             </div>
           </div>

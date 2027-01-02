@@ -716,12 +716,13 @@
 
       let orders = window.KaboolStore.getOrders();
       let filterStatus = "All";
-      let searchQ = "";
+      let searchQ = new URLSearchParams(location.search).get("q") || "";
       let selectedId = new URLSearchParams(location.search).get("id") || orders[0].id;
 
       const tbody = document.querySelector("table tbody");
       const inspector = document.querySelector("main aside");
       const searchInput = document.querySelector("main input[placeholder*='order ID']");
+      if (searchInput && searchQ) searchInput.value = searchQ;
       const kpiBtns = document.querySelectorAll("button.kpi-card");
 
       function updateKPIs() {

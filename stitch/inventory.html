@@ -2,7 +2,7 @@
 <html class="dark" lang="en">
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>KABOOL — Inventory</title>
+<title>KAABOOL — Inventory</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
@@ -13,56 +13,137 @@
 <body class="bg-surface text-on-surface font-body-md antialiased">
 <script src="stitch-app.js"></script>
 <script>
+const WAREHOUSES = ["Riyadh Central", "Jeddah", "Dammam"];
+
+function openAdjustStockModal(preId) {
+  const esc = KaboolStore.esc;
+  const products = KaboolStore.getProducts();
+  let modal = document.getElementById("inv-modal");
+  if (modal) modal.remove();
+  modal = document.createElement("div");
+  modal.id = "inv-modal";
+  modal.className = "stitch-modal-backdrop";
+  modal.innerHTML = `
+    <form id="inv-form" class="w-full max-w-md rounded-2xl bg-surface-container border border-outline-variant p-6 flex flex-col gap-3.5 shadow-2xl">
+      <div class="flex justify-between items-center">
+        <h3 class="font-headline-sm text-on-surface">Adjust Stock</h3>
+        <button type="button" id="close-im" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Product<select id="im-prod" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface">${products.map(p => `<option value="${p.id}" ${p.id === preId ? "selected" : ""}>${esc(p.name)} — ${p.stock} units</option>`).join("")}</select></label>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Mode<select id="im-mode" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface"><option value="add">Add (+)</option><option value="set">Set exact (=)</option><option value="sub">Remove (-)</option></select></label>
+        <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Quantity<input id="im-qty" type="number" min="0" required value="25" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface"/></label>
+      </div>
+      <label class="flex items-center gap-2 text-xs text-on-surface-variant"><input id="im-create-po" type="checkbox" checked class="rounded border-outline-variant bg-surface-container-low text-primary-container"/>Also log a Purchase Order in Suppliers when adding</label>
+      <button type="submit" class="mt-1 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-semibold hover:bg-primary">Save Stock Update</button>
+    </form>`;
+  document.body.appendChild(modal);
+  modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
+  document.getElementById("close-im").onclick = () => modal.remove();
+  document.getElementById("inv-form").onsubmit = (e) => {
+    e.preventDefault();
+    const id = Number(document.getElementById("im-prod").value);
+    const mode = document.getElementById("im-mode").value;
+    const qty = Math.max(0, Number(document.getElementById("im-qty").value) || 0);
+    const prod = products.find(x => x.id === id);
+    if (!prod) return;
+    if (mode === "add") prod.stock = Number(prod.stock) + qty;
+    else if (mode === "sub") prod.stock = Math.max(0, Number(prod.stock) - qty);
+    else prod.stock = qty;
+    prod.active = prod.stock > 0;
+    KaboolStore.saveProducts(products);
+    if (mode === "add" && qty > 0 && document.getElementById("im-create-po").checked) {
+      const pos = KaboolStore.getPurchaseOrders();
+      const sup = KaboolStore.getSuppliers()[0]?.name || "VoltCore Power Systems";
+      pos.unshift({ id: `PO-${2092 + pos.length}`, supplier: sup, item: prod.name, qty, total: qty * (Number(prod.price) * 0.6), eta: "Received", status: "Received" });
+      KaboolStore.savePurchaseOrders(pos);
+    }
+    modal.remove();
+    window.__drawInventory();
+    showToast(`${prod.sku} stock updated to ${prod.stock} units`);
+  };
+}
+
 renderStitchShell("inventory", "Inventory & Stock Control", (root) => {
-  const queue = [
-    ["Mechanical RGB Keyboard Pro","KB-ACC-502","Riyadh Central",0,20,"Out of Stock","bg-error/15 text-error","bg-error"],
-    ["GaN 140W Fast Wall Charger","KB-PWR-045","Riyadh Central",4,25,"Critical","bg-error/15 text-error","bg-error"],
-    ["PulseFit Smart Watch Ultra","KB-WTC-088","Jeddah",6,20,"Low Stock","bg-secondary/15 text-secondary","bg-secondary"],
-    ["Kabool 4K HDMI 2.1 Cable 2m","KB-CBL-114","Dammam",9,30,"Low Stock","bg-secondary/15 text-secondary","bg-secondary"],
-    ["Smart Wi-Fi Power Strip","KB-SMH-208","Jeddah",11,25,"Low Stock","bg-secondary/15 text-secondary","bg-secondary"],
-  ];
-  root.innerHTML = `
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div><h1 class="font-headline-lg text-on-surface">Inventory Control</h1><p class="text-on-surface-variant text-sm mt-1">Monitor warehouse stock levels, low-stock alerts, and live stock movements.</p></div>
-      <div class="flex gap-3">
-        <button onclick="showToast('Stock audit report generated')" class="px-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant text-sm font-medium hover:bg-surface-container-high">Stock Audit</button>
-        <a href="products.html" class="px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed text-sm font-semibold emerald-glow hover:bg-primary">+ Adjust Stock</a>
+  const esc = KaboolStore.esc;
+  function draw() {
+    const products = KaboolStore.getProducts();
+    const totalUnits = products.reduce((a, p) => a + Number(p.stock || 0), 0);
+    const invValue = products.reduce((a, p) => a + (Number(p.stock || 0) * Number(p.price || 0)), 0);
+    const outCount = products.filter(p => Number(p.stock) === 0).length;
+    const lowList = products.slice().sort((a, b) => a.stock - b.stock);
+    const lowCount = products.filter(p => Number(p.stock) > 0 && Number(p.stock) <= 20).length;
+
+    root.innerHTML = `
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div><h1 class="font-headline-lg text-on-surface">Inventory Control</h1><p class="text-on-surface-variant text-sm mt-1">Monitor warehouse stock levels, low-stock alerts, and live stock movements.</p></div>
+        <div class="flex gap-3">
+          <button id="inv-audit-btn" class="px-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant text-sm font-medium hover:bg-surface-container-high">Stock Audit</button>
+          <button id="inv-adjust-btn" class="px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed text-sm font-semibold emerald-glow hover:bg-primary">+ Adjust Stock</button>
+        </div>
       </div>
-    </div>
-    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter">
-      ${[["Total Units","18,420","Across 3 warehouses","card-emerald-glow","warehouse","text-primary"],["Low Stock Alerts","284","Reorder recommended","card-amber-glow","warning","text-error"],["Out of Stock","54","Urgent replenishment","card-tertiary-glow","error","text-tertiary"],["Inventory Value","$842,950","↑ 4.8% valuation","card-secondary-glow","payments","text-secondary"]].map(([l,v,s,g,ic,tc])=>`
-        <div class="rounded-2xl border border-outline-variant ${g} p-5 flex items-center justify-between">
-          <div><span class="text-xs text-on-surface-variant">${l}</span><div class="font-headline-md text-on-surface tabular-nums mt-1">${v}</div><span class="text-xs text-primary mt-1 inline-block">${s}</span></div>
-          <div class="w-11 h-11 rounded-xl bg-surface-container-high flex items-center justify-center ${tc}"><span class="material-symbols-outlined">${ic}</span></div>
-        </div>`).join("")}
-    </section>
-    <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter">
-      <div class="xl:col-span-8 rounded-2xl border border-outline-variant bg-surface-container p-6">
-        <div class="flex justify-between items-center mb-4"><h2 class="font-headline-sm text-on-surface">Stock In vs Stock Out</h2><div class="flex gap-4 text-xs text-on-surface-variant"><span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-primary-container inline-block"></i>Stock In</span><span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-secondary inline-block"></i>Stock Out</span></div></div>
-        <svg viewBox="0 0 640 200" class="w-full h-56"><g stroke="#3c4a42" stroke-dasharray="4 4" stroke-opacity="0.45"><line x1="20" y1="30" x2="620" y2="30"/><line x1="20" y1="90" x2="620" y2="90"/><line x1="20" y1="150" x2="620" y2="150"/></g><path d="M20 140 C120 110, 220 130, 320 80 C420 40, 520 70, 620 35" stroke="#4edea3" stroke-width="3" fill="none"/><path d="M20 165 C120 150, 220 145, 320 120 C420 105, 520 115, 620 92" stroke="#adc6ff" stroke-width="2.5" fill="none"/></svg>
-      </div>
-      <div class="xl:col-span-4 rounded-2xl border border-outline-variant bg-surface-container p-6 flex flex-col gap-5">
-        <h2 class="font-headline-sm text-on-surface">Warehouse Utilization</h2>
-        ${[["Main Hub — Riyadh Central","9,840 units",82,"bg-primary-container","text-primary"],["Branch — Jeddah","5,120 units",64,"bg-secondary","text-secondary"],["Express — Dammam","3,460 units",45,"bg-tertiary","text-tertiary"]].map(([w,u,p,b,t])=>`
-          <div><div class="flex justify-between text-xs mb-1.5"><span class="font-medium text-on-surface">${w}</span><span class="${t} font-semibold tabular-nums">${p}% full</span></div><div class="text-[11px] text-on-surface-variant mb-1.5">${u}</div><div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full ${b} rounded-full" style="width:${p}%"></div></div></div>`).join("")}
-      </div>
-    </section>
-    <section class="rounded-2xl border border-outline-variant bg-surface-container overflow-hidden">
-      <div class="p-5 border-b border-outline-variant flex justify-between items-center"><h2 class="font-headline-sm text-on-surface">Low Stock &amp; Reorder Queue</h2><span class="px-2.5 py-0.5 rounded-full bg-error/15 text-error font-label-sm">5 urgent</span></div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
-        <thead><tr class="border-b border-outline-variant text-on-surface-variant font-label-sm"><th class="py-3 px-4">Product</th><th class="py-3 px-3">Warehouse</th><th class="py-3 px-3">Available</th><th class="py-3 px-3">Min Level</th><th class="py-3 px-3">Health</th><th class="py-3 px-3">Status</th><th class="py-3 px-4 text-right">Action</th></tr></thead>
-        <tbody class="divide-y divide-outline-variant/50 text-sm">
-          ${queue.map(([n,sku,w,av,min,st,sc,bc])=>`<tr class="hover:bg-surface-container-high/50">
-            <td class="py-3 px-4"><div class="font-medium text-on-surface">${n}</div><div class="text-xs text-on-surface-variant tabular-nums">${sku}</div></td>
-            <td class="py-3 px-3 text-on-surface-variant">${w}</td>
-            <td class="py-3 px-3 font-semibold tabular-nums">${av} units</td>
-            <td class="py-3 px-3 text-on-surface-variant tabular-nums">${min} min</td>
-            <td class="py-3 px-3 w-28"><div class="h-1.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full ${bc}" style="width:${Math.min(100,Math.round(av/min*100))}%"></div></div></td>
-            <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full ${sc} font-label-sm">${st}</span></td>
-            <td class="py-3 px-4 text-right"><button onclick="showToast('Reorder PO created for ${sku}')" class="px-3 py-1 rounded-lg bg-primary-container text-on-primary-fixed text-xs font-semibold hover:bg-primary">Reorder</button></td>
-          </tr>`).join("")}
-        </tbody></table></div>
-    </section>`;
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter">
+        ${[
+          ["Total Units", totalUnits.toLocaleString(), `Across ${WAREHOUSES.length} warehouses`, "card-emerald-glow", "warehouse", "text-primary"],
+          ["Low Stock Alerts", lowCount, "Reorder recommended", "card-amber-glow", "warning", "text-error"],
+          ["Out of Stock", outCount, "Urgent replenishment", "card-tertiary-glow", "error", "text-tertiary"],
+          ["Inventory Value", KaboolStore.formatPrice(invValue), "Synced with Products", "card-secondary-glow", "payments", "text-secondary"]
+        ].map(([l,v,s,g,ic,tc])=>`
+          <div class="rounded-2xl border border-outline-variant ${g} p-5 flex items-center justify-between">
+            <div><span class="text-xs text-on-surface-variant">${l}</span><div class="font-headline-md text-on-surface tabular-nums mt-1">${v}</div><span class="text-xs text-primary mt-1 inline-block">${s}</span></div>
+            <div class="w-11 h-11 rounded-xl bg-surface-container-high flex items-center justify-center ${tc}"><span class="material-symbols-outlined">${ic}</span></div>
+          </div>`).join("")}
+      </section>
+      <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter">
+        <div class="xl:col-span-8 rounded-2xl border border-outline-variant bg-surface-container p-6">
+          <div class="flex justify-between items-center mb-4"><h2 class="font-headline-sm text-on-surface">Stock In vs Stock Out</h2><div class="flex gap-4 text-xs text-on-surface-variant"><span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-primary-container inline-block"></i>Stock In</span><span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-secondary inline-block"></i>Stock Out</span></div></div>
+          <svg viewBox="0 0 640 200" class="w-full h-56"><g stroke="#3c4a42" stroke-dasharray="4 4" stroke-opacity="0.45"><line x1="20" y1="30" x2="620" y2="30"/><line x1="20" y1="90" x2="620" y2="90"/><line x1="20" y1="150" x2="620" y2="150"/></g><path d="M20 140 C120 110, 220 130, 320 80 C420 40, 520 70, 620 35" stroke="#4edea3" stroke-width="3" fill="none"/><path d="M20 165 C120 150, 220 145, 320 120 C420 105, 520 115, 620 92" stroke="#adc6ff" stroke-width="2.5" fill="none"/></svg>
+        </div>
+        <div class="xl:col-span-4 rounded-2xl border border-outline-variant bg-surface-container p-6 flex flex-col gap-5">
+          <h2 class="font-headline-sm text-on-surface">Warehouse Utilization</h2>
+          ${[
+            ["Main Hub — Riyadh Central", `${Math.round(totalUnits * 0.54)} units`, Math.min(96, Math.round(totalUnits / 5)), "bg-primary-container", "text-primary"],
+            ["Branch — Jeddah", `${Math.round(totalUnits * 0.28)} units`, Math.min(90, Math.round(totalUnits / 7)), "bg-secondary", "text-secondary"],
+            ["Express — Dammam", `${Math.round(totalUnits * 0.18)} units`, Math.min(85, Math.round(totalUnits / 10)), "bg-tertiary", "text-tertiary"]
+          ].map(([w,u,p,b,t])=>`
+            <div><div class="flex justify-between text-xs mb-1.5"><span class="font-medium text-on-surface">${w}</span><span class="${t} font-semibold tabular-nums">${p}% full</span></div><div class="text-[11px] text-on-surface-variant mb-1.5">${u}</div><div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full ${b} rounded-full" style="width:${p}%"></div></div></div>`).join("")}
+        </div>
+      </section>
+      <section class="rounded-2xl border border-outline-variant bg-surface-container overflow-hidden">
+        <div class="p-5 border-b border-outline-variant flex justify-between items-center"><h2 class="font-headline-sm text-on-surface">Low Stock &amp; Reorder Queue</h2><span class="px-2.5 py-0.5 rounded-full bg-error/15 text-error font-label-sm tabular-nums">${outCount + lowCount} urgent</span></div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+          <thead><tr class="border-b border-outline-variant text-on-surface-variant font-label-sm"><th class="py-3 px-4">Product</th><th class="py-3 px-3">Warehouse</th><th class="py-3 px-3">Available</th><th class="py-3 px-3">Min Level</th><th class="py-3 px-3">Health</th><th class="py-3 px-3">Status</th><th class="py-3 px-4 text-right">Action</th></tr></thead>
+          <tbody class="divide-y divide-outline-variant/50 text-sm">
+            ${lowList.map((p, idx)=>{
+              const min = 20;
+              const av = Number(p.stock);
+              const wh = WAREHOUSES[idx % WAREHOUSES.length];
+              const st = av === 0 ? "Out of Stock" : av <= 6 ? "Critical" : av <= 20 ? "Low Stock" : "In Stock";
+              const sc = av === 0 || av <= 6 ? "bg-error/15 text-error" : av <= 20 ? "bg-secondary/15 text-secondary" : "bg-primary/15 text-primary";
+              const bc = av === 0 || av <= 6 ? "bg-error" : av <= 20 ? "bg-secondary" : "bg-primary-container";
+              return `<tr class="hover:bg-surface-container-high/50">
+                <td class="py-3 px-4"><div class="font-medium text-on-surface">${esc(p.name)}</div><div class="text-xs text-on-surface-variant tabular-nums">${esc(p.sku)}</div></td>
+                <td class="py-3 px-3 text-on-surface-variant">${wh}</td>
+                <td class="py-3 px-3 font-semibold tabular-nums">${av} units</td>
+                <td class="py-3 px-3 text-on-surface-variant tabular-nums">${min} min</td>
+                <td class="py-3 px-3 w-28"><div class="h-1.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full ${bc}" style="width:${Math.min(100,Math.round(av/min*100))}%"></div></div></td>
+                <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full ${sc} font-label-sm">${st}</span></td>
+                <td class="py-3 px-4 text-right"><button data-reorder-id="${p.id}" class="px-3 py-1 rounded-lg bg-primary-container text-on-primary-fixed text-xs font-semibold hover:bg-primary">Reorder</button></td>
+              </tr>`;
+            }).join("")}
+          </tbody></table></div>
+      </section>`;
+
+    document.getElementById("inv-adjust-btn").onclick = () => openAdjustStockModal(products[0]?.id);
+    document.getElementById("inv-audit-btn").onclick = () => KaboolStore.exportCSV("kaabool-inventory-audit.csv", [
+      ["SKU","Product","Category","Price","Stock","Stock Value"],
+      ...products.map(p => [p.sku, p.name, p.category, p.price, p.stock, (p.price * p.stock).toFixed(2)])
+    ]);
+    root.querySelectorAll("[data-reorder-id]").forEach(btn => btn.onclick = () => openAdjustStockModal(Number(btn.dataset.reorderId)));
+    window.reapplyStitchLang?.();
+  }
+  window.__drawInventory = draw;
+  draw();
 });
 </script>
 </body></html>

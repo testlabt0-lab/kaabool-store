@@ -2,7 +2,7 @@
 <html class="dark" lang="en">
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>KABOOL — Reports</title>
+<title>KAABOOL — Reports</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
@@ -13,17 +13,49 @@
 <body class="bg-surface text-on-surface font-body-md antialiased">
 <script src="stitch-app.js"></script>
 <script>
+function openScheduleModal() {
+  let modal = document.getElementById("sched-modal");
+  if (modal) modal.remove();
+  modal = document.createElement("div");
+  modal.id = "sched-modal";
+  modal.className = "stitch-modal-backdrop";
+  const settings = KaboolStore.getSettings();
+  modal.innerHTML = `
+    <form id="sched-form" class="w-full max-w-md rounded-2xl bg-surface-container border border-outline-variant p-6 flex flex-col gap-3.5 shadow-2xl">
+      <div class="flex justify-between items-center"><h3 class="font-headline-sm text-on-surface">Schedule Report</h3><button type="button" id="close-sc" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button></div>
+      <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Frequency<select id="sc-freq" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface"><option>Weekly (Every Sunday)</option><option>Monthly (1st of month)</option><option>Daily Summary</option></select></label>
+      <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Send to Email<input id="sc-email" type="email" required value="${KaboolStore.esc(settings.email)}" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface"/></label>
+      <button type="submit" class="mt-1 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-semibold hover:bg-primary">Save Schedule</button>
+    </form>`;
+  document.body.appendChild(modal);
+  modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
+  document.getElementById("close-sc").onclick = () => modal.remove();
+  document.getElementById("sched-form").onsubmit = (e) => {
+    e.preventDefault();
+    const entry = { freq: document.getElementById("sc-freq").value, email: document.getElementById("sc-email").value.trim() };
+    localStorage.setItem("kabool_stitch_report_schedule", JSON.stringify(entry));
+    modal.remove();
+    showToast(`Scheduled: ${entry.freq} → ${entry.email}`);
+  };
+}
+
 renderStitchShell("reports", "Reports & Analytics", (root) => {
+  const orders = KaboolStore.getOrders();
+  const products = KaboolStore.getProducts();
+  const ordersSum = orders.reduce((a, o) => a + Number(o.total || 0), 0);
+  const invVal = products.reduce((a, p) => a + Number(p.stock || 0) * Number(p.price || 0), 0);
+
   root.innerHTML = `
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div><h1 class="font-headline-lg text-on-surface">Reports &amp; Analytics</h1><p class="text-on-surface-variant text-sm mt-1">Deep insights into revenue, margins, category performance, and regional sales.</p></div>
-      <div class="flex gap-3 no-print">
-        <button onclick="showToast('Weekly report scheduled')" class="px-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant text-sm font-medium hover:bg-surface-container-high">Schedule Report</button>
+      <div class="flex flex-wrap gap-2.5 no-print">
+        <button id="rep-csv-btn" class="px-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant text-sm font-medium hover:bg-surface-container-high">Export CSV</button>
+        <button onclick="openScheduleModal()" class="px-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant text-sm font-medium hover:bg-surface-container-high">Schedule Report</button>
         <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed text-sm font-semibold emerald-glow hover:bg-primary">Export PDF</button>
       </div>
     </div>
     <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter">
-      ${[["Gross Revenue","$98,420","↑ 14.2% vs last month","card-emerald-glow","payments","text-primary"],["Net Profit","$29,526","30.0% margin","card-secondary-glow","trending_up","text-secondary"],["Avg. Order Value","$154.80","↑ 3.9% growth","card-tertiary-glow","shopping_bag","text-tertiary"],["Return Rate","1.8%","↓ 0.4% lower","card-amber-glow","assignment_return","text-error"]].map(([l,v,s,g,ic,tc])=>`
+      ${[["Gross Revenue","$98,420",`Live orders: ${KaboolStore.formatPrice(ordersSum)}`,"card-emerald-glow","payments","text-primary"],["Net Profit","$29,526","30.0% margin","card-secondary-glow","trending_up","text-secondary"],["Inventory Value",KaboolStore.formatPrice(invVal),`${products.length} active SKUs`,"card-tertiary-glow","inventory_2","text-tertiary"],["Return Rate","1.8%","↓ 0.4% lower","card-amber-glow","assignment_return","text-error"]].map(([l,v,s,g,ic,tc])=>`
         <div class="rounded-2xl border border-outline-variant ${g} p-5 flex items-center justify-between">
           <div><span class="text-xs text-on-surface-variant">${l}</span><div class="font-headline-md text-on-surface tabular-nums mt-1">${v}</div><span class="text-xs text-primary mt-1 inline-block">${s}</span></div>
           <div class="w-11 h-11 rounded-xl bg-surface-container-high flex items-center justify-center ${tc}"><span class="material-symbols-outlined">${ic}</span></div>
@@ -66,6 +98,16 @@ renderStitchShell("reports", "Reports & Analytics", (root) => {
           <div><div class="flex justify-between text-xs mb-1.5"><span class="font-medium text-on-surface">${c}</span><span class="tabular-nums text-on-surface-variant">${v} • ${pct}</span></div><div class="h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full ${b} rounded-full" style="width:${w}%"></div></div></div>`).join("")}
       </div>
     </section>`;
+
+  document.getElementById("rep-csv-btn").onclick = () => KaboolStore.exportCSV("kaabool-summary-report.csv", [
+    ["Metric","Value"],
+    ["Gross Revenue", "$98,420.00"],
+    ["Net Profit", "$29,526.00"],
+    ["Live Orders Total", KaboolStore.formatPrice(ordersSum)],
+    ["Inventory Value", KaboolStore.formatPrice(invVal)],
+    ["Active Orders Count", orders.length],
+    ["Active SKUs", products.length]
+  ]);
 });
 </script>
 </body></html>

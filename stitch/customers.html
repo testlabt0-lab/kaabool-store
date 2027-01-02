@@ -2,7 +2,7 @@
 <html class="dark" lang="en">
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>KABOOL — Customers</title>
+<title>KAABOOL — Customers</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
@@ -13,22 +13,11 @@
 <body class="bg-surface text-on-surface font-body-md antialiased">
 <script src="stitch-app.js"></script>
 <script>
-const DEFAULT_CUSTOMERS = [
-  { name: "Ahmed Al-Mansoori", initials: "AA", email: "ahmed.m@example.com", phone: "+966 50 123 4567", city: "Riyadh, KSA", seg: "VIP", cls: "bg-secondary/15 text-secondary", orders: 18, spent: 3420.00, pts: 3420, last: "2h ago" },
-  { name: "Sara Mohammed", initials: "SM", email: "sara.m@example.com", phone: "+966 55 882 1104", city: "Jeddah, KSA", seg: "Returning", cls: "bg-primary/15 text-primary", orders: 9, spent: 1245.50, pts: 1245, last: "5h ago" },
-  { name: "Mohamed Ali", initials: "MA", email: "m.ali@example.com", phone: "+966 54 209 3310", city: "Dammam, KSA", seg: "VIP", cls: "bg-secondary/15 text-secondary", orders: 14, spent: 2890.00, pts: 2890, last: "Yesterday" },
-  { name: "Fatima Hassan", initials: "FH", email: "fatima.h@example.com", phone: "+966 56 441 7721", city: "Riyadh, KSA", seg: "Returning", cls: "bg-primary/15 text-primary", orders: 7, spent: 980.00, pts: 980, last: "2 days ago" },
-  { name: "Yousef Ahmed", initials: "YA", email: "yousef.a@example.com", phone: "+966 59 712 4090", city: "Makkah, KSA", seg: "New", cls: "bg-tertiary/15 text-tertiary", orders: 1, spent: 89.75, pts: 90, last: "3 days ago" },
-  { name: "Noura Al-Harbi", initials: "NA", email: "noura.h@example.com", phone: "+966 53 310 9982", city: "Madinah, KSA", seg: "At Risk", cls: "bg-error/15 text-error", orders: 4, spent: 540.00, pts: 540, last: "28 days ago" }
-];
-let CUSTOMERS;
-try {
-  const saved = JSON.parse(localStorage.getItem("kabool_stitch_customers"));
-  CUSTOMERS = Array.isArray(saved) && saved.length ? saved : DEFAULT_CUSTOMERS;
-} catch (_) {
-  CUSTOMERS = DEFAULT_CUSTOMERS;
-}
+let CUSTOMERS = KaboolStore.getCustomers();
 let selIdx = 0;
+let segFilter = "All";
+let custQ = "";
+
 function openAddCustomerModal() {
   let modal = document.getElementById("cust-modal");
   if (modal) modal.remove();
@@ -36,7 +25,7 @@ function openAddCustomerModal() {
   modal.id = "cust-modal";
   modal.className = "stitch-modal-backdrop";
   modal.innerHTML = `
-    <form id="cust-form" class="w-full max-w-md rounded-2xl bg-surface-container border border-outline-variant p-6 flex flex-col gap-4 shadow-2xl">
+    <form id="cust-form" class="w-full max-w-md rounded-2xl bg-surface-container border border-outline-variant p-6 flex flex-col gap-3.5 shadow-2xl">
       <div class="flex justify-between items-center"><h3 class="font-headline-sm text-on-surface">Add New Customer</h3><button type="button" id="close-cm" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button></div>
       <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Full Name<input id="cm-name" required placeholder="Tariq Al-Saleh" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface"/></label>
       <div class="grid grid-cols-2 gap-3">
@@ -44,10 +33,10 @@ function openAddCustomerModal() {
         <label class="flex flex-col gap-1 text-xs text-on-surface-variant">City<input id="cm-city" required value="Riyadh, KSA" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface"/></label>
       </div>
       <div class="grid grid-cols-2 gap-3">
-        <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Phone<input id="cm-phone" value="+966 50 000 0000" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface"/></label>
+        <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Phone<input id="cm-phone" dir="ltr" value="+966 50 000 0000" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface"/></label>
         <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Segment<select id="cm-seg" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2 text-sm text-on-surface"><option>New</option><option>Returning</option><option>VIP</option></select></label>
       </div>
-      <button type="submit" class="mt-2 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-semibold hover:bg-primary">Save Customer</button>
+      <button type="submit" class="mt-1 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-semibold hover:bg-primary">Save Customer</button>
     </form>`;
   document.body.appendChild(modal);
   modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
@@ -64,65 +53,102 @@ function openAddCustomerModal() {
       city: document.getElementById("cm-city").value.trim(),
       seg, cls: clsMap[seg] || clsMap.New, orders: 1, spent: 0, pts: 50, last: "Just now"
     });
-    localStorage.setItem("kabool_stitch_customers", JSON.stringify(CUSTOMERS));
+    KaboolStore.saveCustomers(CUSTOMERS);
     selIdx = 0;
     modal.remove();
     window.__redrawCustomers();
     showToast(`Added customer ${name}`);
   };
 }
+
 renderStitchShell("customers", "Customers Management", (root) => {
+  const esc = KaboolStore.esc;
   function draw() {
-    const c = CUSTOMERS[selIdx];
+    CUSTOMERS = KaboolStore.getCustomers();
+    const list = CUSTOMERS.filter(x => {
+      const ms = segFilter === "All" || x.seg === segFilter;
+      const q = custQ.toLowerCase();
+      const mq = !q || x.name.toLowerCase().includes(q) || x.email.toLowerCase().includes(q) || x.city.toLowerCase().includes(q);
+      return ms && mq;
+    });
+    if (selIdx >= list.length) selIdx = 0;
+    const c = list[selIdx] || CUSTOMERS[0];
+    const hadFocus = document.activeElement?.id === "cust-search";
+    const caret = hadFocus ? document.activeElement.selectionStart : null;
     root.innerHTML = `
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div><h1 class="font-headline-lg text-on-surface">Customers</h1><p class="text-on-surface-variant text-sm mt-1">Manage customer profiles, loyalty tiers, lifetime value, and purchase history.</p></div>
         <div class="flex gap-3">
-          <button onclick="KaboolStore.exportCSV('kaabool-customers.csv', [['Name','Email','City','Segment','Orders','Spent'],...CUSTOMERS.map(x=>[x.name,x.email,x.city,x.seg,x.orders,x.spent])])" class="px-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant text-sm font-medium hover:bg-surface-container-high">Export CSV</button>
+          <button id="cust-export-btn" class="px-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant text-sm font-medium hover:bg-surface-container-high">Export CSV</button>
           <button onclick="openAddCustomerModal()" class="px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed text-sm font-semibold emerald-glow hover:bg-primary">+ Add Customer</button>
         </div>
       </div>
       <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter">
-        ${[["Total Customers","6,240","↑ 10.2% this month","group","card-tertiary-glow","text-tertiary"],["Active Buyers","4,185","67% repeat rate","verified_user","card-emerald-glow","text-primary"],["VIP Members","642","Top 10% spenders","workspace_premium","card-amber-glow","text-error"],["Avg. Lifetime Value","$612.40","↑ 6.4% vs last quarter","payments","card-secondary-glow","text-secondary"]].map(([l,v,s,ic,g,tc])=>`
+        ${[["Total Customers",(6234 + CUSTOMERS.length).toLocaleString(),"↑ 10.2% this month","group","card-tertiary-glow","text-tertiary"],["Active Buyers","4,185","67% repeat rate","verified_user","card-emerald-glow","text-primary"],["VIP Members",CUSTOMERS.filter(x=>x.seg==="VIP").length,"Top spenders","workspace_premium","card-amber-glow","text-error"],["Avg. Lifetime Value","$612.40","↑ 6.4% vs last quarter","payments","card-secondary-glow","text-secondary"]].map(([l,v,s,ic,g,tc])=>`
           <div class="rounded-2xl border border-outline-variant ${g} p-5 flex items-center justify-between">
             <div><span class="text-xs text-on-surface-variant">${l}</span><div class="font-headline-md text-on-surface tabular-nums mt-1">${v}</div><span class="text-xs text-primary mt-1 inline-block">${s}</span></div>
             <div class="w-11 h-11 rounded-xl bg-surface-container-high flex items-center justify-center ${tc}"><span class="material-symbols-outlined">${ic}</span></div>
           </div>`).join("")}
+      </section>
+      <section class="rounded-2xl border border-outline-variant bg-surface-container-low p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="relative flex-1 max-w-md">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+          <input id="cust-search" value="${esc(custQ)}" placeholder="Search customers by name, email, or city..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-surface-container border border-outline-variant text-sm text-on-surface placeholder-outline focus:outline-none focus:border-primary"/>
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto">
+          ${["All","VIP","Returning","New","At Risk"].map(st => `<button data-seg-btn="${st}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 ${segFilter===st ? "bg-primary-container text-on-primary-fixed" : "bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface"}">${st}</button>`).join("")}
+        </div>
       </section>
       <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter items-start">
         <div class="xl:col-span-8 rounded-2xl border border-outline-variant bg-surface-container overflow-hidden">
           <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
             <thead><tr class="border-b border-outline-variant bg-surface-container-low/60 text-on-surface-variant font-label-sm"><th class="py-3 px-4">Customer</th><th class="py-3 px-3">Segment</th><th class="py-3 px-3">Orders</th><th class="py-3 px-3">Total Spent</th><th class="py-3 px-4">Last Active</th></tr></thead>
             <tbody class="divide-y divide-outline-variant/50 text-sm">
-              ${CUSTOMERS.map((x,i)=>`<tr onclick="selIdx=${i};window.__redrawCustomers();" class="cursor-pointer ${i===selIdx?'bg-primary/5 border-l-2 border-l-primary':''} hover:bg-surface-container-high/50">
-                <td class="py-3.5 px-4"><div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-primary/15 text-primary text-xs font-semibold flex items-center justify-center">${x.initials}</span><div><div class="font-medium text-on-surface">${x.name}</div><div class="text-xs text-on-surface-variant">${x.email}</div></div></div></td>
-                <td class="py-3.5 px-3"><span class="px-2.5 py-0.5 rounded-full ${x.cls} font-label-sm">${x.seg}</span></td>
+              ${list.map((x,i)=>`<tr data-cust-row="${i}" class="cursor-pointer ${i===selIdx?'bg-primary/5 border-l-2 border-l-primary':''} hover:bg-surface-container-high/50">
+                <td class="py-3.5 px-4"><div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-primary/15 text-primary text-xs font-semibold flex items-center justify-center shrink-0">${esc(x.initials)}</span><div class="min-w-0"><div class="font-medium text-on-surface truncate">${esc(x.name)}</div><div class="text-xs text-on-surface-variant truncate">${esc(x.email)}</div></div></div></td>
+                <td class="py-3.5 px-3"><span class="px-2.5 py-0.5 rounded-full ${x.cls} font-label-sm">${esc(x.seg)}</span></td>
                 <td class="py-3.5 px-3 tabular-nums text-on-surface">${x.orders}</td>
-                <td class="py-3.5 px-3 tabular-nums font-semibold text-on-surface">${KaboolStore.formatPrice(x.spent)}</td>
-                <td class="py-3.5 px-4 text-on-surface-variant">${x.last}</td>
-              </tr>`).join("")}
+                <td class="py-3.5 px-3 tabular-nums font-semibold text-on-surface" dir="ltr">${KaboolStore.formatPrice(x.spent)}</td>
+                <td class="py-3.5 px-4 text-on-surface-variant">${esc(x.last)}</td>
+              </tr>`).join("") || `<tr><td colspan="5" class="py-8 text-center text-on-surface-variant">No matching customers found.</td></tr>`}
             </tbody></table></div>
         </div>
-        <aside class="xl:col-span-4 rounded-2xl border border-outline-variant bg-surface-container p-6 flex flex-col gap-4">
+        ${c ? `<aside class="xl:col-span-4 rounded-2xl border border-outline-variant bg-surface-container p-6 flex flex-col gap-4">
           <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-primary/15 border border-primary/30 text-primary font-bold flex items-center justify-center text-lg">${c.initials}</div>
-            <div><h3 class="font-headline-sm text-on-surface">${c.name}</h3><p class="text-xs text-on-surface-variant">${c.email}</p><span class="text-xs text-primary">📍 ${c.city}</span></div>
+            <div class="w-12 h-12 rounded-2xl bg-primary/15 border border-primary/30 text-primary font-bold flex items-center justify-center text-lg shrink-0">${esc(c.initials)}</div>
+            <div class="min-w-0"><h3 class="font-headline-sm text-on-surface truncate">${esc(c.name)}</h3><p class="text-xs text-on-surface-variant truncate">${esc(c.email)}</p><span class="text-xs text-primary">${esc(c.city)}</span></div>
           </div>
           <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="p-3 rounded-xl bg-surface-container-low"><div class="text-[11px] text-on-surface-variant">Spend</div><div class="font-bold text-on-surface tabular-nums">${KaboolStore.formatPrice(c.spent)}</div></div>
-            <div class="p-3 rounded-xl bg-surface-container-low"><div class="text-[11px] text-on-surface-variant">Orders</div><div class="font-bold text-on-surface tabular-nums">${c.orders}</div></div>
-            <div class="p-3 rounded-xl bg-surface-container-low"><div class="text-[11px] text-on-surface-variant">Avg</div><div class="font-bold text-on-surface tabular-nums">${KaboolStore.formatPrice(c.spent/c.orders)}</div></div>
+            <div class="p-3 rounded-xl bg-surface-container-low"><div class="text-[11px] text-on-surface-variant">Spend</div><div class="font-bold text-on-surface tabular-nums text-xs mt-0.5" dir="ltr">${KaboolStore.formatPrice(c.spent)}</div></div>
+            <div class="p-3 rounded-xl bg-surface-container-low"><div class="text-[11px] text-on-surface-variant">Orders</div><div class="font-bold text-on-surface tabular-nums text-xs mt-0.5">${c.orders}</div></div>
+            <div class="p-3 rounded-xl bg-surface-container-low"><div class="text-[11px] text-on-surface-variant">Avg</div><div class="font-bold text-on-surface tabular-nums text-xs mt-0.5" dir="ltr">${KaboolStore.formatPrice(c.orders ? c.spent/c.orders : 0)}</div></div>
           </div>
           <div>
             <div class="flex justify-between text-xs mb-1.5"><span class="text-on-surface-variant">Platinum Loyalty</span><span class="text-primary tabular-nums">${c.pts} / 4,000 pts</span></div>
             <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-primary-container rounded-full" style="width:${Math.min(100,Math.round(c.pts/40))}%"></div></div>
           </div>
           <div class="grid grid-cols-2 gap-2.5 pt-2">
-            <button onclick="showToast('Message sent to ${c.name}')" class="py-2.5 rounded-xl bg-surface-container-high border border-outline-variant text-sm font-medium hover:bg-surface-bright">Send Message</button>
-            <a href="orders.html" class="py-2.5 rounded-xl bg-primary-container text-on-primary-fixed text-sm font-semibold text-center hover:bg-primary">View Orders</a>
+            <button id="send-msg-btn" class="py-2.5 rounded-xl bg-surface-container-high border border-outline-variant text-sm font-medium hover:bg-surface-bright">Send Message</button>
+            <a href="orders.html?q=${encodeURIComponent(c.name)}" class="py-2.5 rounded-xl bg-primary-container text-on-primary-fixed text-sm font-semibold text-center hover:bg-primary">View Orders</a>
           </div>
-        </aside>
+        </aside>` : ""}
       </section>`;
+
+    document.getElementById("cust-export-btn").onclick = () => KaboolStore.exportCSV("kaabool-customers.csv", [
+      ["Name","Email","City","Segment","Orders","Spent"],
+      ...CUSTOMERS.map(x => [x.name, x.email, x.city, x.seg, x.orders, x.spent])
+    ]);
+    const custSearchEl = document.getElementById("cust-search");
+    custSearchEl.oninput = (e) => { custQ = e.target.value; draw(); };
+    if (hadFocus) {
+      custSearchEl.focus();
+      if (caret !== null) custSearchEl.setSelectionRange(caret, caret);
+    }
+    root.querySelectorAll("[data-seg-btn]").forEach(btn => btn.onclick = () => { segFilter = btn.dataset.segBtn; draw(); });
+    root.querySelectorAll("[data-cust-row]").forEach(tr => tr.onclick = () => { selIdx = Number(tr.dataset.custRow); draw(); });
+    const msgBtn = document.getElementById("send-msg-btn");
+    if (msgBtn && c) msgBtn.onclick = () => showToast(`Message queued for ${c.name} (${c.email})`);
+    window.reapplyStitchLang?.();
   }
   window.__redrawCustomers = draw;
   draw();
