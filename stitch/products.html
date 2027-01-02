@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Products &amp; Inventory — KABOOL</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#3c4a42",
+            "primary-fixed-dim": "#4edea3",
+            "secondary": "#adc6ff",
+            "primary-fixed": "#6ffbbe",
+            "inverse-primary": "#006c49",
+            "surface-container-lowest": "#070f13",
+            "on-secondary-container": "#e6ecff",
+            "on-background": "#dae4ea",
+            "surface-container": "#182125",
+            "on-surface-variant": "#bbcabf",
+            "on-tertiary-container": "#4600a7",
+            "tertiary": "#d0bcff",
+            "secondary-fixed": "#d8e2ff",
+            "on-tertiary-fixed": "#23005c",
+            "surface": "#0b1519",
+            "tertiary-fixed-dim": "#d0bcff",
+            "surface-bright": "#313b3f",
+            "error": "#ffb4ab",
+            "surface-container-low": "#141d21",
+            "surface-dim": "#0b1519",
+            "surface-tint": "#4edea3",
+            "surface-container-high": "#222b30",
+            "inverse-surface": "#dae4ea",
+            "tertiary-container": "#b090ff",
+            "secondary-container": "#0566d9",
+            "inverse-on-surface": "#293236",
+            "on-tertiary": "#3c0091",
+            "on-surface": "#dae4ea",
+            "on-primary-fixed-variant": "#005236",
+            "on-primary": "#003824",
+            "on-error": "#690005",
+            "secondary-fixed-dim": "#adc6ff",
+            "outline": "#86948a",
+            "surface-variant": "#2d363b",
+            "on-error-container": "#ffdad6",
+            "primary": "#4edea3",
+            "on-secondary": "#002e6a",
+            "on-tertiary-fixed-variant": "#5516be",
+            "on-secondary-fixed-variant": "#004395",
+            "on-secondary-fixed": "#001a42",
+            "on-primary-fixed": "#002113",
+            "error-container": "#93000a",
+            "tertiary-fixed": "#e9ddff",
+            "background": "#0b1519",
+            "primary-container": "#10b981",
+            "on-primary-container": "#00422b",
+            "surface-container-highest": "#2d363b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.25rem",
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "title-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"]
+          },
+          "fontSize": {
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- Persistent Left Sidebar (248px / w-64) -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/50 dark:border-outline-variant/50 z-40 hidden lg:flex flex-col justify-between px-space-md py-space-lg transition-transform duration-200" id="sidebar">
+<!-- Top Section: Brand & Navigation -->
+<div class="flex flex-col gap-space-lg overflow-y-auto pr-1">
+<!-- Brand Logo -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-container to-inverse-primary flex items-center justify-center shadow-lg shadow-primary-container/25 shrink-0">
+<span class="material-symbols-outlined text-on-primary-fixed text-xl" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-on-surface dark:text-on-surface tracking-tight leading-none">KABOOL</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Electronics &amp; Electrical Store</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+<span>Orders</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm tabular-nums">24</span>
+</a>
+<!-- Active Item: Products -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-inverse-primary text-on-primary-fixed font-label-lg text-label-lg shadow-lg shadow-primary-container/20 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span>Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">group</span>
+<span>Customers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">local_shipping</span>
+<span>Suppliers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">warehouse</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-xl">campaign</span>
+<span>Marketing</span>
+</div>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-xl">bar_chart</span>
+<span>Reports</span>
+</div>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">extension</span>
+<span>Integrations</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Pinned Footer -->
+<div class="flex flex-col gap-2 pt-4 border-t border-outline-variant/40">
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">help_outline</span>
+<span>Help &amp; Support</span>
+</a>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-surface-container border border-outline-variant/40">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xl">account_circle</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate">Admin / Super Admin</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">admin@kabool.store</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="lg:ml-64 min-h-screen flex flex-col">
+<!-- Top Header Bar -->
+<header class="sticky top-0 z-30 w-full h-16 bg-surface-container-low/95 dark:bg-surface-container-low/95 backdrop-blur-md border-b border-outline-variant/50 dark:border-outline-variant/50 px-space-lg flex items-center justify-between gap-4">
+<!-- Left: Mobile Menu + Global Search -->
+<div class="flex items-center gap-3 flex-1 max-w-md">
+<button aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" onclick="document.getElementById('sidebar').classList.toggle('hidden'); document.getElementById('sidebar').classList.toggle('flex');" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="w-full pl-10 pr-20 py-2 rounded-xl bg-surface-container border border-outline-variant/50 text-on-surface placeholder-outline font-body-sm text-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Search anything..." type="text"/>
+<span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-surface-container-high border border-outline-variant/50 text-on-surface-variant font-label-sm text-label-sm absolute right-2.5 top-1/2 -translate-y-1/2">Ctrl + K</span>
+</div>
+</div>
+<!-- Right: Utility Controls -->
+<div class="flex items-center gap-2 sm:gap-3">
+<!-- Dark/Light Segmented Toggle -->
+<div class="hidden sm:flex items-center p-1 rounded-full bg-surface-container border border-outline-variant/50">
+<button aria-label="Dark Mode" class="p-1.5 rounded-full bg-primary-container text-on-primary-fixed flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">dark_mode</span>
+</button>
+<button aria-label="Light Mode" class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-base">light_mode</span>
+</button>
+</div>
+<!-- Notifications Bell -->
+<button aria-label="Notifications" class="relative p-2 rounded-xl bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-error text-on-error font-label-sm text-label-sm flex items-center justify-center tabular-nums">3</span>
+</button>
+<!-- Fullscreen -->
+<button aria-label="Fullscreen" class="hidden md:flex p-2 rounded-xl bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-xl">fullscreen</span>
+</button>
+<!-- Language Selector -->
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">language</span>
+<span class="hidden sm:inline">English</span>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-space-lg flex flex-col gap-gutter max-w-[1600px] w-full mx-auto">
+<!-- 1. Page Header Row -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Products &amp; Inventory</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage your electronics catalog, pricing, variants, and real-time stock health.</p>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">upload_file</span>
+<span>Import CSV</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg shadow-lg shadow-primary-container/25 hover:bg-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>Add Product</span>
+</button>
+</div>
+</div>
+<!-- 2. Inventory Health KPI Row (4 equal rounded-2xl cards) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter">
+<!-- Total Products -->
+<div class="rounded-2xl bg-surface-container-low border border-outline-variant/50 p-5 flex items-center justify-between hover:border-outline-variant transition-colors">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant">Total Products</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">3,750</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SKUs</span>
+</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary mt-2">
+<span>↑ 7.1% this month</span>
+</span>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-tertiary-container/15 border border-tertiary-container/30 flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-2xl">inventory_2</span>
+</div>
+</div>
+<!-- In Stock -->
+<div class="rounded-2xl bg-surface-container-low border border-outline-variant/50 p-5 flex items-center justify-between hover:border-outline-variant transition-colors">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant">In Stock</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">3,412</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SKUs</span>
+</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary mt-2">
+<span>91% catalog healthy</span>
+</span>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-primary-container/15 border border-primary-container/30 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-2xl">check_circle</span>
+</div>
+</div>
+<!-- Low Stock Alerts -->
+<div class="rounded-2xl bg-surface-container-low border border-outline-variant/50 p-5 flex items-center justify-between hover:border-outline-variant transition-colors">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant">Low Stock Alerts</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">284</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SKUs</span>
+</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary mt-2">
+<span>Needs restock soon</span>
+</span>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-secondary-container/20 border border-secondary-container/40 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-2xl">warning</span>
+</div>
+</div>
+<!-- Out of Stock -->
+<div class="rounded-2xl bg-surface-container-low border border-outline-variant/50 p-5 flex items-center justify-between hover:border-outline-variant transition-colors">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant">Out of Stock</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">54</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SKUs</span>
+</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-error mt-2">
+<span>Action required</span>
+</span>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-error-container/30 border border-error/30 flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined text-2xl">error</span>
+</div>
+</div>
+</section>
+<!-- 3. Filter & View Toolbar Card -->
+<section class="rounded-2xl bg-surface-container-low border border-outline-variant/50 p-4 flex flex-col gap-4">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<!-- Search Bar -->
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-xl bg-surface-container border border-outline-variant/50 text-on-surface placeholder-outline font-body-sm text-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Search by product name, SKU, or brand..." type="text"/>
+</div>
+<!-- Right Side Controls -->
+<div class="flex flex-wrap items-center gap-2.5">
+<!-- Stock Status Dropdown -->
+<button class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">
+<span>All Stock</span>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</button>
+<!-- Sort Dropdown -->
+<button class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">
+<span>Best Selling</span>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</button>
+<!-- Grid / List View Segmented Toggle -->
+<div class="flex items-center p-1 rounded-xl bg-surface-container border border-outline-variant/50">
+<button aria-label="Grid View" class="p-1.5 rounded-lg bg-primary-container text-on-primary-fixed flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-lg">grid_view</span>
+</button>
+<button aria-label="List View" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">view_list</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Category Filter Chips -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1">
+<button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-fixed font-label-md text-label-md shrink-0" type="button">All Categories</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md shrink-0 transition-colors" type="button">Audio</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md shrink-0 transition-colors" type="button">Laptops</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md shrink-0 transition-colors" type="button">Smartwatches</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md shrink-0 transition-colors" type="button">Accessories</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md shrink-0 transition-colors" type="button">Smart Home</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md shrink-0 transition-colors" type="button">Power &amp; Cables</button>
+</div>
+</section>
+<!-- 4. Electronics Product Catalog Grid (4 columns x 2 rows = 8 cards) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+<!-- Product 1: Kabool Studio Pro ANC Headphones -->
+<article class="rounded-2xl bg-surface-container-low border border-outline-variant/50 hover:border-primary/50 hover:shadow-lg hover:shadow-primary-container/10 transition-all duration-200 flex flex-col overflow-hidden group">
+<div class="relative h-44 bg-surface-container-lowest p-4 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="Sleek matte black wireless over-ear noise cancelling headphones floating in a dark obsidian navy-teal studio environment, illuminated by subtle emerald mint rim lighting. High-end commercial product photography, crisp metallic accents, minimalist dark-mode aesthetic." src="../assets/products/headphones.jpg"/>
+<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label-sm text-label-sm">In Stock</span>
+<button aria-label="Quick Menu" class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-surface-container/80 text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-3">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Audio</span>
+<span class="tabular-nums">KB-AUD-101</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1 line-clamp-2">Kabool Studio Pro ANC Headphones</h3>
+<div class="flex items-center gap-1 mt-1.5 font-label-sm text-label-sm">
+<span class="text-primary">★</span>
+<span class="text-on-surface tabular-nums">4.9</span>
+<span class="text-on-surface-variant tabular-nums">(184)</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">$199.99</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant line-through tabular-nums">$249.00</span>
+</div>
+<div class="mt-2.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface-variant">Stock Level</span>
+<span class="text-primary tabular-nums">48 units</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary-container w-4/5"></div>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/40 flex items-center justify-between">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Edit</button>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-high rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-on-surface after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div>
+</label>
+</div>
+</div>
+</article>
+<!-- Product 2: UltraBook X15 Creator Laptop -->
+<article class="rounded-2xl bg-surface-container-low border border-outline-variant/50 hover:border-primary/50 hover:shadow-lg hover:shadow-primary-container/10 transition-all duration-200 flex flex-col overflow-hidden group">
+<div class="relative h-44 bg-surface-container-lowest p-4 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="Ultra-thin anodized aluminum creator laptop open at a sleek angle on a dark obsidian studio surface, displaying a subtle glowing emerald abstract wallpaper. Crisp studio rim lighting, modern dark-mode tech hardware photography." src="../assets/products/laptop.jpg"/>
+<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label-sm text-label-sm">In Stock</span>
+<button aria-label="Quick Menu" class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-surface-container/80 text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-3">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Laptops</span>
+<span class="tabular-nums">KB-LAP-204</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1 line-clamp-2">UltraBook X15 Creator Laptop</h3>
+<div class="flex items-center gap-1 mt-1.5 font-label-sm text-label-sm">
+<span class="text-primary">★</span>
+<span class="text-on-surface tabular-nums">4.8</span>
+<span class="text-on-surface-variant tabular-nums">(92)</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">$1,299.00</span>
+</div>
+<div class="mt-2.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface-variant">Stock Level</span>
+<span class="text-primary tabular-nums">19 units</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary-container w-3/5"></div>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/40 flex items-center justify-between">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Edit</button>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-high rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-on-surface after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div>
+</label>
+</div>
+</div>
+</article>
+<!-- Product 3: PulseFit Smart Watch Ultra -->
+<article class="rounded-2xl bg-surface-container-low border border-outline-variant/50 hover:border-primary/50 hover:shadow-lg hover:shadow-primary-container/10 transition-all duration-200 flex flex-col overflow-hidden group">
+<div class="relative h-44 bg-surface-container-lowest p-4 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="Rugged titanium smartwatch with a glowing emerald-accented OLED fitness dial and dark fluoroelastomer band, floating in a dark navy-teal studio. High-contrast commercial product photography with soft ambient glow." src="../assets/products/smartwatch.jpg"/>
+<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-secondary-container/30 border border-secondary/30 text-secondary font-label-sm text-label-sm">Low Stock</span>
+<button aria-label="Quick Menu" class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-surface-container/80 text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-3">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Smartwatches</span>
+<span class="tabular-nums">KB-WTC-088</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1 line-clamp-2">PulseFit Smart Watch Ultra</h3>
+<div class="flex items-center gap-1 mt-1.5 font-label-sm text-label-sm">
+<span class="text-primary">★</span>
+<span class="text-on-surface tabular-nums">4.7</span>
+<span class="text-on-surface-variant tabular-nums">(215)</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">$249.00</span>
+</div>
+<div class="mt-2.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface-variant">Stock Level</span>
+<span class="text-secondary tabular-nums">6 units</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-secondary w-1/5"></div>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/40 flex items-center justify-between">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Edit</button>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-high rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-on-surface after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div>
+</label>
+</div>
+</div>
+</article>
+<!-- Product 4: NovaPods Gen 3 Wireless Earbuds -->
+<article class="rounded-2xl bg-surface-container-low border border-outline-variant/50 hover:border-primary/50 hover:shadow-lg hover:shadow-primary-container/10 transition-all duration-200 flex flex-col overflow-hidden group">
+<div class="relative h-44 bg-surface-container-lowest p-4 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="Minimalist matte graphite wireless earbuds with an open charging case glowing with a subtle emerald LED indicator, set in a dark obsidian studio. Crisp macro product photography, sleek modern aesthetic." src="../assets/products/earbuds.jpg"/>
+<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label-sm text-label-sm">In Stock</span>
+<button aria-label="Quick Menu" class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-surface-container/80 text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-3">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Audio</span>
+<span class="tabular-nums">KB-AUD-312</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1 line-clamp-2">NovaPods Gen 3 Wireless Earbuds</h3>
+<div class="flex items-center gap-1 mt-1.5 font-label-sm text-label-sm">
+<span class="text-primary">★</span>
+<span class="text-on-surface tabular-nums">4.9</span>
+<span class="text-on-surface-variant tabular-nums">(340)</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">$129.50</span>
+</div>
+<div class="mt-2.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface-variant">Stock Level</span>
+<span class="text-primary tabular-nums">112 units</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary-container w-11/12"></div>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/40 flex items-center justify-between">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Edit</button>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-high rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-on-surface after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div>
+</label>
+</div>
+</div>
+</article>
+<!-- Product 5: GaN 140W Fast Wall Charger -->
+<article class="rounded-2xl bg-surface-container-low border border-outline-variant/50 hover:border-primary/50 hover:shadow-lg hover:shadow-primary-container/10 transition-all duration-200 flex flex-col overflow-hidden group">
+<div class="relative h-44 bg-surface-container-lowest p-4 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="Compact matte black 140W GaN USB-C fast wall charger with three illuminated ports in a dark obsidian studio. Precision-engineered industrial design, subtle emerald rim lighting, clean dark-mode product shot." src="../assets/products/charger.jpg"/>
+<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-secondary-container/30 border border-secondary/30 text-secondary font-label-sm text-label-sm">Low Stock</span>
+<button aria-label="Quick Menu" class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-surface-container/80 text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-3">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Power &amp; Cables</span>
+<span class="tabular-nums">KB-PWR-045</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1 line-clamp-2">GaN 140W Fast Wall Charger</h3>
+<div class="flex items-center gap-1 mt-1.5 font-label-sm text-label-sm">
+<span class="text-primary">★</span>
+<span class="text-on-surface tabular-nums">4.8</span>
+<span class="text-on-surface-variant tabular-nums">(167)</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">$59.99</span>
+</div>
+<div class="mt-2.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface-variant">Stock Level</span>
+<span class="text-secondary tabular-nums">4 units</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-secondary w-1/6"></div>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/40 flex items-center justify-between">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Edit</button>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-high rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-on-surface after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div>
+</label>
+</div>
+</div>
+</article>
+<!-- Product 6: Smart LED Ambient Light Bar -->
+<article class="rounded-2xl bg-surface-container-low border border-outline-variant/50 hover:border-primary/50 hover:shadow-lg hover:shadow-primary-container/10 transition-all duration-200 flex flex-col overflow-hidden group">
+<div class="relative h-44 bg-surface-container-lowest p-4 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="Sleek minimalist smart LED ambient light bar casting a soft emerald and teal gradient glow against a dark obsidian backdrop. Modern smart home electronics photography, high-contrast dark studio lighting." src="../assets/products/lightbar.jpg"/>
+<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label-sm text-label-sm">In Stock</span>
+<button aria-label="Quick Menu" class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-surface-container/80 text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-3">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Smart Home</span>
+<span class="tabular-nums">KB-SMH-119</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1 line-clamp-2">Smart LED Ambient Light Bar</h3>
+<div class="flex items-center gap-1 mt-1.5 font-label-sm text-label-sm">
+<span class="text-primary">★</span>
+<span class="text-on-surface tabular-nums">4.6</span>
+<span class="text-on-surface-variant tabular-nums">(76)</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">$45.00</span>
+</div>
+<div class="mt-2.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface-variant">Stock Level</span>
+<span class="text-primary tabular-nums">84 units</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary-container w-5/6"></div>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/40 flex items-center justify-between">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Edit</button>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-high rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-on-surface after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div>
+</label>
+</div>
+</div>
+</article>
+<!-- Product 7: Mechanical RGB Keyboard Pro -->
+<article class="rounded-2xl bg-surface-container-low border border-outline-variant/50 hover:border-primary/50 hover:shadow-lg hover:shadow-primary-container/10 transition-all duration-200 flex flex-col overflow-hidden group">
+<div class="relative h-44 bg-surface-container-lowest p-4 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="Compact 75-percent mechanical gaming keyboard with matte black PBT keycaps and subtle emerald RGB underglow on a dark obsidian desk. High-end peripheral photography, crisp focus and dark-mode studio aesthetic." src="../assets/products/keyboard.jpg"/>
+<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-error-container/40 border border-error/30 text-error font-label-sm text-label-sm">Out of Stock</span>
+<button aria-label="Quick Menu" class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-surface-container/80 text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-3">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Accessories</span>
+<span class="tabular-nums">KB-ACC-502</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1 line-clamp-2">Mechanical RGB Keyboard Pro</h3>
+<div class="flex items-center gap-1 mt-1.5 font-label-sm text-label-sm">
+<span class="text-primary">★</span>
+<span class="text-on-surface tabular-nums">4.9</span>
+<span class="text-on-surface-variant tabular-nums">(141)</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">$159.00</span>
+</div>
+<div class="mt-2.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface-variant">Stock Level</span>
+<span class="text-error tabular-nums">0 units</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-error w-0"></div>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/40 flex items-center justify-between">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Edit</button>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-high rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-on-surface after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div>
+</label>
+</div>
+</div>
+</article>
+<!-- Product 8: USB-C 7-in-1 Aluminum Hub -->
+<article class="rounded-2xl bg-surface-container-low border border-outline-variant/50 hover:border-primary/50 hover:shadow-lg hover:shadow-primary-container/10 transition-all duration-200 flex flex-col overflow-hidden group">
+<div class="relative h-44 bg-surface-container-lowest p-4 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="Precision-machined space-gray aluminum 7-in-1 USB-C hub with braided cable and subtle emerald power LED, photographed on a dark obsidian surface. Clean minimalist tech accessory studio shot." src="../assets/products/hub.jpg"/>
+<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label-sm text-label-sm">In Stock</span>
+<button aria-label="Quick Menu" class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-surface-container/80 text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-3">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Accessories</span>
+<span class="tabular-nums">KB-ACC-210</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1 line-clamp-2">USB-C 7-in-1 Aluminum Hub</h3>
+<div class="flex items-center gap-1 mt-1.5 font-label-sm text-label-sm">
+<span class="text-primary">★</span>
+<span class="text-on-surface tabular-nums">4.7</span>
+<span class="text-on-surface-variant tabular-nums">(203)</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">$50.00</span>
+</div>
+<div class="mt-2.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface-variant">Stock Level</span>
+<span class="text-primary tabular-nums">63 units</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary-container w-3/4"></div>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/40 flex items-center justify-between">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Edit</button>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-high rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-on-surface after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div>
+</label>
+</div>
+</div>
+</article>
+</section>
+<!-- 5. Clean Pagination Footer -->
+<footer class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 pb-4">
+<span class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">Showing 1–8 of 3,750 products</span>
+<div class="flex items-center gap-1.5">
+<button aria-label="Previous Page" class="w-8 h-8 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-fixed font-label-md text-label-md flex items-center justify-center tabular-nums" type="button">1</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center justify-center tabular-nums transition-colors" type="button">2</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center justify-center tabular-nums transition-colors" type="button">3</button>
+<span class="px-1 text-on-surface-variant font-label-md text-label-md">...</span>
+<button class="w-8 h-8 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center justify-center tabular-nums transition-colors" type="button">469</button>
+<button aria-label="Next Page" class="w-8 h-8 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</footer>
+</main>
+</div>
+</body></html>
