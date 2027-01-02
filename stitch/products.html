@@ -755,6 +755,7 @@
 </main>
 </div>
 <script src="stitch-app.js"></script>
+<script src="stitch-saleor.js"></script>
 <script>
     (function () {
       let products = window.KaboolStore.getProducts();
@@ -938,6 +939,10 @@
 
       render();
       if (new URLSearchParams(location.search).get("action") === "add") openProductModal(null);
+      window.addEventListener("kaabool:saleor-synced", () => {
+        products = window.KaboolStore.getProducts();
+        render();
+      });
     })();
   </script>
 </body></html>

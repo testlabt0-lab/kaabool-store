@@ -12,6 +12,7 @@
 </head>
 <body class="bg-surface text-on-surface font-body-md antialiased">
 <script src="stitch-app.js"></script>
+<script src="stitch-saleor.js"></script>
 <script>
 renderStitchShell("settings", "Store Settings", (root) => {
   const esc = KaboolStore.esc;
@@ -41,9 +42,13 @@ renderStitchShell("settings", "Store Settings", (root) => {
         <label class="flex flex-col gap-1 text-xs text-on-surface-variant">API Endpoint<input id="st-api-url" dir="ltr" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2.5 text-sm text-on-surface tabular-nums" value="${esc(apiUrl)}"/></label>
         <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Channel<input id="st-channel" dir="ltr" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2.5 text-sm text-on-surface" value="${esc(ch)}"/></label>
       </div>
-      <div class="flex gap-3">
+      <div class="flex flex-wrap items-center gap-3">
         <button id="save-api-btn" class="px-4 py-2 rounded-xl bg-primary-container text-on-primary-fixed text-xs font-semibold hover:bg-primary">Save &amp; Test API</button>
+        <button id="slr-settings-auth" class="px-4 py-2 rounded-xl bg-surface-container-high border border-outline-variant text-xs font-medium hover:border-primary">Sign In with JWT</button>
+        <button id="slr-settings-sync" class="hidden px-4 py-2 rounded-xl bg-surface-container-high border border-outline-variant text-xs font-medium hover:border-primary">Sync Now</button>
+        <button id="slr-settings-logout" class="hidden px-4 py-2 rounded-xl bg-error/15 border border-error/30 text-error text-xs font-semibold hover:bg-error/25">Sign Out</button>
       </div>
+      <p id="slr-auth-state" class="text-xs text-on-surface-variant">Session: Demo Mode (not signed in)</p>
     </section>
     <section class="rounded-2xl border border-outline-variant bg-surface-container p-6 flex flex-col gap-4">
       <h2 class="font-headline-sm text-on-surface">Theme &amp; Language</h2>
@@ -85,19 +90,66 @@ renderStitchShell("settings", "Store Settings", (root) => {
     document.getElementById("st-phone").value = cur.phone;
     showToast("Reverted unsaved changes");
   };
+  function refreshSaleorAuthUI() {
+    const user = window.SaleorClient?.getUser?.();
+    const isAuth = window.SaleorClient?.isAuthenticated?.();
+    const isLive = window.SaleorClient?.isLive?.();
+    const badge = document.getElementById("api-badge");
+    const authText = document.getElementById("slr-auth-state");
+    const authBtn = document.getElementById("slr-settings-auth");
+    const syncBtn = document.getElementById("slr-settings-sync");
+    const outBtn = document.getElementById("slr-settings-logout");
+    if (isAuth && user) {
+      authText.textContent = `Signed in as ${user.email} (${user.isStaff ? "Staff" : "User"})`;
+      authBtn.classList.add("hidden");
+      syncBtn.classList.remove("hidden");
+      outBtn.classList.remove("hidden");
+    } else {
+      authText.textContent = "Session: Demo Mode (not signed in)";
+      authBtn.classList.remove("hidden");
+      syncBtn.classList.add("hidden");
+      outBtn.classList.add("hidden");
+    }
+    if (isLive) {
+      badge.className = "px-2.5 py-0.5 rounded-full bg-primary/15 text-primary font-label-sm";
+      badge.textContent = "Connected: " + (window.SaleorClient.getShopName() || "Saleor");
+    }
+  }
+  document.getElementById("slr-settings-auth").onclick = () => window.SaleorClient?.openAuthModal();
+  document.getElementById("slr-settings-sync").onclick = async () => {
+    const r = await window.SaleorClient?.syncAll();
+    showToast(r?.ok ? "Synced with Saleor!" : "Sync failed — keeping Demo Mode");
+    refreshSaleorAuthUI();
+  };
+  document.getElementById("slr-settings-logout").onclick = () => {
+    window.SaleorClient?.logout();
+    refreshSaleorAuthUI();
+  };
+  window.addEventListener("kaabool:auth-changed", refreshSaleorAuthUI);
+  window.addEventListener("kaabool:saleor-synced", refreshSaleorAuthUI);
+  refreshSaleorAuthUI();
+
   document.getElementById("save-api-btn").onclick = async () => {
     const u = document.getElementById("st-api-url").value.trim();
     const c = document.getElementById("st-channel").value.trim();
+    const badge = document.getElementById("api-badge");
+    if (!window.SaleorClient?.isValidEndpoint(u)) {
+      badge.className = "px-2.5 py-0.5 rounded-full bg-error/15 text-error font-label-sm";
+      badge.textContent = "Invalid URL (http/https only)";
+      showToast("Endpoint must start with http:// or https://");
+      return;
+    }
     localStorage.setItem("kaabool_api_url", u);
     localStorage.setItem("kaabool_channel", c);
-    const badge = document.getElementById("api-badge");
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 2500);
-    try {
-      const r = await fetch(u, { method: "POST", signal: ctrl.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: "{ shop { name } }" }) });
-      const j = await r.json();
-      if (j?.data?.shop?.name) { badge.className = "px-2.5 py-0.5 rounded-full bg-primary/15 text-primary font-label-sm"; badge.textContent = "Connected: " + j.data.shop.name; showToast("Connected to Saleor!"); return; }
-    } catch (_) {} finally { clearTimeout(timer); }
+    const res = await window.SaleorClient.testConnection(u, c);
+    if (res.ok) {
+      badge.className = "px-2.5 py-0.5 rounded-full bg-primary/15 text-primary font-label-sm";
+      badge.textContent = res.message;
+      showToast("Connected to Saleor!");
+      await window.SaleorClient.syncAll();
+      refreshSaleorAuthUI();
+      return;
+    }
     badge.className = "px-2.5 py-0.5 rounded-full bg-error/15 text-error font-label-sm";
     badge.textContent = "Offline — Demo Mode";
     showToast("Saved! Running in Demo Mode until Saleor is online.");

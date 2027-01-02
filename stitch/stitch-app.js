@@ -213,11 +213,20 @@
     esc(v) {
       return String(v ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     },
-    getOrders() { return readList("kabool_stitch_orders", DEFAULT_ORDERS); },
+    getOrders() {
+      const live = window.SaleorClient?.getLiveOrders?.();
+      return Array.isArray(live) && live.length ? live : readList("kabool_stitch_orders", DEFAULT_ORDERS);
+    },
     saveOrders(list) { localStorage.setItem("kabool_stitch_orders", JSON.stringify(list)); },
-    getProducts() { return readList("kabool_stitch_products", DEFAULT_PRODUCTS); },
+    getProducts() {
+      const live = window.SaleorClient?.getLiveProducts?.();
+      return Array.isArray(live) && live.length ? live : readList("kabool_stitch_products", DEFAULT_PRODUCTS);
+    },
     saveProducts(list) { localStorage.setItem("kabool_stitch_products", JSON.stringify(list)); },
-    getCustomers() { return readList("kabool_stitch_customers", DEFAULT_CUSTOMERS); },
+    getCustomers() {
+      const live = window.SaleorClient?.getLiveCustomers?.();
+      return Array.isArray(live) && live.length ? live : readList("kabool_stitch_customers", DEFAULT_CUSTOMERS);
+    },
     saveCustomers(list) { localStorage.setItem("kabool_stitch_customers", JSON.stringify(list)); },
     getSuppliers() { return readList("kabool_stitch_suppliers", DEFAULT_SUPPLIERS); },
     saveSuppliers(list) { localStorage.setItem("kabool_stitch_suppliers", JSON.stringify(list)); },
@@ -589,6 +598,7 @@
     });
 
     translateTextNodes(lang);
+    window.SaleorClient?.updateChrome?.();
   }
   window.setStitchLang = applyLang;
   window.reapplyStitchLang = function () {

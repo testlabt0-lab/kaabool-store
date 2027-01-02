@@ -12,6 +12,7 @@
 </head>
 <body class="bg-surface text-on-surface font-body-md antialiased">
 <script src="stitch-app.js"></script>
+<script src="stitch-saleor.js"></script>
 <script>
 let CUSTOMERS = KaboolStore.getCustomers();
 let selIdx = 0;
@@ -152,6 +153,7 @@ renderStitchShell("customers", "Customers Management", (root) => {
   }
   window.__redrawCustomers = draw;
   draw();
+  window.addEventListener("kaabool:saleor-synced", draw);
   if (new URLSearchParams(location.search).get("action") === "add") openAddCustomerModal();
 });
 </script>

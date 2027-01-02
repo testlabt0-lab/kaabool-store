@@ -697,6 +697,7 @@
 </main>
 </div>
 <script src="stitch-app.js"></script>
+<script src="stitch-saleor.js"></script>
 <script>
     (function () {
       const STATUS_STYLES = {
@@ -902,6 +903,11 @@
       });
 
       renderAll();
+      window.addEventListener("kaabool:saleor-synced", () => {
+        orders = window.KaboolStore.getOrders();
+        if (!orders.some(o => o.id === selectedId)) selectedId = orders[0]?.id || "";
+        renderAll();
+      });
     })();
   </script>
 </body></html>
