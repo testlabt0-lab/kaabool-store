@@ -8,7 +8,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="stitch-theme.css"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
     tailwind.config = {
@@ -133,53 +133,53 @@
 </div>
 <!-- Navigation Items -->
 <nav class="flex flex-col gap-1">
-<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="dashboard.html">
 <span class="material-symbols-outlined text-[20px]">dashboard</span>
 <span>Dashboard</span>
 </a>
 <!-- Active Nav Item: Orders -->
-<a class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-inverse-primary text-on-primary-fixed font-label-lg text-label-lg shadow-md shadow-primary/20 transition-colors duration-200" href="#">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-inverse-primary text-on-primary-fixed font-label-lg text-label-lg shadow-md shadow-primary/20 transition-colors duration-200" href="orders.html">
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
 <span class="font-semibold">Orders</span>
 </div>
 <span class="px-2 py-0.5 rounded-full bg-on-primary-fixed/20 text-on-primary-fixed font-label-sm text-label-sm tabular-nums">24</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="products.html">
 <span class="material-symbols-outlined text-[20px]">inventory_2</span>
 <span>Products</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="customers.html">
 <span class="material-symbols-outlined text-[20px]">group</span>
 <span>Customers</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="suppliers.html">
 <span class="material-symbols-outlined text-[20px]">local_shipping</span>
 <span>Suppliers</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="inventory.html">
 <span class="material-symbols-outlined text-[20px]">warehouse</span>
 <span>Inventory</span>
 </a>
-<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="marketing.html">
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-[20px]">campaign</span>
 <span>Marketing</span>
 </div>
 <span class="material-symbols-outlined text-[16px]">expand_more</span>
 </a>
-<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="reports.html">
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-[20px]">bar_chart</span>
 <span>Reports</span>
 </div>
 <span class="material-symbols-outlined text-[16px]">expand_more</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="settings.html">
 <span class="material-symbols-outlined text-[20px]">settings</span>
 <span>Settings</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="integrations.html">
 <span class="material-symbols-outlined text-[20px]">extension</span>
 <span>Integrations</span>
 </a>
@@ -187,7 +187,7 @@
 </div>
 <!-- Sidebar Footer -->
 <div class="flex flex-col gap-2 pt-space-md border-t border-outline-variant/60">
-<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="settings.html#support">
 <span class="material-symbols-outlined text-[20px]">help_outline</span>
 <span>Help &amp; Support</span>
 </a>
@@ -696,22 +696,211 @@
 </section>
 </main>
 </div>
+<script src="stitch-app.js"></script>
 <script>
-    // Subtle row selection micro-interaction
-    const rows = document.querySelectorAll('.order-row');
-    const inspectorId = document.getElementById('inspector-order-id');
+    (function () {
+      const STATUS_STYLES = {
+        Delivered: "bg-primary/15 text-primary",
+        Processing: "bg-secondary/15 text-secondary",
+        Shipped: "bg-primary-fixed/15 text-primary-fixed",
+        Pending: "bg-tertiary/15 text-tertiary",
+        Cancelled: "bg-error/15 text-error"
+      };
+      const AVATAR_STYLES = {
+        primary: "bg-primary/20 text-primary",
+        secondary: "bg-secondary/20 text-secondary",
+        "primary-fixed": "bg-primary-fixed/20 text-primary-fixed",
+        tertiary: "bg-tertiary/20 text-tertiary",
+        error: "bg-error/20 text-error"
+      };
 
-    rows.forEach(row => {
-      row.addEventListener('click', (e) => {
-        if (e.target.type === 'checkbox') return;
-        rows.forEach(r => {
-          r.classList.remove('bg-primary/5', 'border-l-2', 'border-l-primary');
+      let orders = window.KaboolStore.getOrders();
+      let filterStatus = "All";
+      let searchQ = "";
+      let selectedId = new URLSearchParams(location.search).get("id") || orders[0].id;
+
+      const tbody = document.querySelector("table tbody");
+      const inspector = document.querySelector("main aside");
+      const searchInput = document.querySelector("main input[placeholder*='order ID']");
+      const kpiBtns = document.querySelectorAll("button.kpi-card");
+
+      function updateKPIs() {
+        const counts = {
+          All: orders.length,
+          Pending: orders.filter(o => o.status === "Pending").length,
+          Processing: orders.filter(o => o.status === "Processing").length,
+          Shipped: orders.filter(o => o.status === "Shipped").length,
+          Delivered: orders.filter(o => o.status === "Delivered").length,
+        };
+        const keys = ["All", "Pending", "Processing", "Shipped", "Delivered"];
+        kpiBtns.forEach((btn, i) => {
+          const k = keys[i];
+          const num = btn.querySelector("p.font-headline-md");
+          if (num) num.textContent = k === "All" ? (1241 + counts.All).toLocaleString() : counts[k];
+          btn.classList.toggle("border-primary/50", filterStatus === k);
+          btn.classList.toggle("ring-1", filterStatus === k);
+          btn.classList.toggle("ring-primary/30", filterStatus === k);
         });
-        row.classList.add('bg-primary/5', 'border-l-2', 'border-l-primary');
-        if (inspectorId && row.dataset.order) {
-          inspectorId.textContent = row.dataset.order;
+      }
+
+      function renderInspector(order) {
+        if (!inspector || !order) return;
+        const badge = STATUS_STYLES[order.status] || STATUS_STYLES.Delivered;
+        inspector.innerHTML = `
+          <div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+            <div class="flex items-center gap-2.5">
+              <h2 class="font-headline-sm text-headline-sm text-on-surface tabular-nums" id="inspector-order-id">${order.id}</h2>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full ${badge} font-label-sm text-label-sm">${order.status}</span>
+            </div>
+            <button onclick="showToast('Viewing ${order.id}')" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high"><span class="material-symbols-outlined text-[18px]">open_in_full</span></button>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/70 flex flex-col gap-2.5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full ${AVATAR_STYLES[order.tone] || AVATAR_STYLES.primary} font-label-lg font-semibold flex items-center justify-center shrink-0">${order.initials}</div>
+              <div class="min-w-0">
+                <p class="font-title-md text-title-md text-on-surface truncate">${order.customer}</p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant truncate">${order.email}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant/40 font-body-sm text-body-sm text-on-surface-variant">
+              <span class="inline-flex items-center gap-1.5 tabular-nums"><span class="material-symbols-outlined text-[15px] text-primary">call</span>${order.phone}</span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm"><span class="material-symbols-outlined text-[14px] text-primary">location_on</span>${order.city}</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-2.5">
+            <h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Ordered Items</h3>
+            ${order.items.map(it => `
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/50">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0"><span class="material-symbols-outlined text-[20px]">${it.icon || "inventory_2"}</span></div>
+                  <div class="min-w-0"><p class="font-label-lg text-label-lg text-on-surface truncate">${it.name}</p><p class="font-body-sm text-on-surface-variant">Qty: x${it.qty}</p></div>
+                </div>
+                <span class="font-label-lg text-on-surface font-semibold tabular-nums ml-2">${window.KaboolStore.formatPrice(it.price)}</span>
+              </div>`).join("")}
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/50 flex flex-col gap-2 font-body-sm">
+            <div class="flex justify-between text-on-surface-variant"><span>Subtotal</span><span class="tabular-nums text-on-surface">${window.KaboolStore.formatPrice(order.total)}</span></div>
+            <div class="flex justify-between text-on-surface-variant"><span>Shipping</span><span class="text-primary font-medium">Free</span></div>
+            <div class="flex justify-between pt-2 border-t border-outline-variant/50 font-title-md text-on-surface"><span>Total</span><span class="tabular-nums text-primary">${window.KaboolStore.formatPrice(order.total)}</span></div>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h3 class="font-label-md text-on-surface-variant uppercase tracking-wider">Fulfillment Timeline</h3>
+            <div class="relative pl-5 flex flex-col gap-3.5 before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[2px] before:bg-primary/40">
+              ${order.timeline.map(([lbl, dt, done]) => `
+                <div class="relative flex items-center justify-between">
+                  <span class="absolute -left-5 w-3.5 h-3.5 rounded-full ${done ? "bg-primary ring-4 ring-primary/15" : "bg-surface-container-high border border-outline-variant"}"></span>
+                  <span class="font-label-md ${done ? "text-on-surface font-semibold" : "text-on-surface-variant"}">${lbl}</span>
+                  <span class="font-body-sm ${done ? "text-primary" : "text-on-surface-variant"} tabular-nums">${dt}</span>
+                </div>`).join("")}
+            </div>
+          </div>
+          <div class="pt-3 border-t border-outline-variant flex flex-col gap-2.5 no-print">
+            <select id="status-changer" class="w-full rounded-xl bg-surface-container-low border border-outline-variant text-on-surface font-label-md py-2 px-3 focus:outline-none focus:border-primary">
+              ${["Pending","Processing","Shipped","Delivered","Cancelled"].map(s => `<option value="${s}" ${order.status === s ? "selected" : ""}>Status: ${s}</option>`).join("")}
+            </select>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="window.print()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface hover:bg-surface-container-highest font-label-md"><span class="material-symbols-outlined text-[18px]">print</span><span>Print Invoice</span></button>
+              <button id="track-ship-btn" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-primary-container hover:bg-primary text-on-primary-fixed font-label-md font-semibold"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span>Track Shipment</span></button>
+            </div>
+          </div>`;
+
+        document.getElementById("track-ship-btn").addEventListener("click", () => {
+          showToast(`Tracking link sent to ${order.email}`);
+        });
+        document.getElementById("status-changer").addEventListener("change", (e) => {
+          order.status = e.target.value;
+          const rank = { Pending: 1, Processing: 2, Shipped: 3, Delivered: 4, Cancelled: 1 }[order.status] || 1;
+          order.timeline = order.timeline.map((step, idx) => [step[0], idx < rank ? (step[1] === "Pending" || step[1] === "In transit" ? "Updated just now" : step[1]) : (order.status === "Cancelled" ? "Cancelled" : "Pending"), idx < rank]);
+          window.KaboolStore.saveOrders(orders);
+          renderAll();
+          showToast(`${order.id} updated to ${order.status}`);
+        });
+      }
+
+      function renderTable() {
+        const list = orders.filter(o => {
+          const ms = filterStatus === "All" || o.status === filterStatus;
+          const q = searchQ.toLowerCase();
+          const mq = !q || o.id.toLowerCase().includes(q) || o.customer.toLowerCase().includes(q) || o.email.toLowerCase().includes(q) || o.itemsText.toLowerCase().includes(q);
+          return ms && mq;
+        });
+
+        tbody.innerHTML = list.map(o => {
+          const sel = o.id === selectedId;
+          const b = STATUS_STYLES[o.status] || STATUS_STYLES.Delivered;
+          const av = AVATAR_STYLES[o.tone] || AVATAR_STYLES.primary;
+          return `
+            <tr class="order-row cursor-pointer ${sel ? "bg-primary/5 border-l-2 border-l-primary" : ""} hover:bg-surface-container-high/50 transition-colors" data-order="${o.id}">
+              <td class="py-3.5 pl-4 pr-2"><input ${sel ? "checked" : ""} class="rounded border-outline-variant bg-surface-container-low text-primary-container" type="checkbox"/></td>
+              <td class="py-3.5 px-3 font-label-md ${sel ? "text-primary" : "text-on-surface"} font-semibold tabular-nums whitespace-nowrap">${o.id}</td>
+              <td class="py-3.5 px-3"><div class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-full ${av} font-label-sm flex items-center justify-center shrink-0">${o.initials}</span><span class="text-on-surface font-medium whitespace-nowrap">${o.customer}</span></div></td>
+              <td class="py-3.5 px-3 text-on-surface-variant max-w-[180px] truncate">${o.itemsText}</td>
+              <td class="py-3.5 px-3 text-on-surface-variant whitespace-nowrap">${o.payment}</td>
+              <td class="py-3.5 px-3 text-right font-label-md text-on-surface font-semibold tabular-nums whitespace-nowrap">${window.KaboolStore.formatPrice(o.total)}</td>
+              <td class="py-3.5 px-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full ${b} font-label-sm">${o.status}</span></td>
+              <td class="py-3.5 px-3 text-on-surface-variant whitespace-nowrap tabular-nums">${o.date}</td>
+              <td class="py-3.5 pl-2 pr-4 text-right"><button class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">visibility</span></button></td>
+            </tr>`;
+        }).join("") || `<tr><td colspan="9" class="py-10 text-center text-on-surface-variant">No matching orders found.</td></tr>`;
+
+        tbody.querySelectorAll(".order-row").forEach(row => {
+          row.addEventListener("click", (e) => {
+            if (e.target.type === "checkbox") return;
+            selectedId = row.dataset.order;
+            renderAll();
+          });
+        });
+
+        const showCount = document.querySelector("main div.border-t span.tabular-nums");
+        if (showCount) showCount.textContent = `Showing 1–${list.length} of ${1241 + orders.length} orders`;
+      }
+
+      function renderAll() {
+        updateKPIs();
+        renderTable();
+        const active = orders.find(o => o.id === selectedId) || orders[0];
+        renderInspector(active);
+      }
+
+      kpiBtns.forEach((btn, i) => {
+        const keys = ["All", "Pending", "Processing", "Shipped", "Delivered"];
+        btn.addEventListener("click", () => {
+          filterStatus = keys[i];
+          renderAll();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener("input", (e) => { searchQ = e.target.value.trim(); renderTable(); });
+
+      // Wire Export CSV & Create Order buttons
+      document.querySelectorAll("main button").forEach(btn => {
+        if (btn.textContent.includes("Export CSV")) {
+          btn.onclick = () => window.KaboolStore.exportCSV("kaabool-orders.csv", [
+            ["Order ID", "Customer", "Email", "Payment", "Total", "Status", "Date"],
+            ...orders.map(o => [o.id, o.customer, o.email, o.payment, o.total, o.status, o.date])
+          ]);
+        }
+        if (btn.textContent.includes("Create Order")) {
+          btn.onclick = () => {
+            const num = 10473 + orders.length - 7;
+            const newOrd = {
+              id: `#ORD-${num}`, customer: "New Walk-In Customer", initials: "NC", tone: "primary",
+              email: "customer@kaabool.store", phone: "+966 50 000 0000", city: "Riyadh, Saudi Arabia",
+              itemsText: "1 item (Kabool Studio Pro ANC)", payment: "Mada / Debit", total: 199.99,
+              status: "Pending", date: "Today",
+              items: [{ name: "Kabool Studio Pro ANC Headphones", qty: 1, price: 199.99, icon: "headphones" }],
+              timeline: [["Order Placed", "Just now", true], ["Payment Confirmed", "Pending", false], ["Packed & Dispatched", "Pending", false], ["Delivered", "Pending", false]]
+            };
+            orders.unshift(newOrd);
+            selectedId = newOrd.id;
+            window.KaboolStore.saveOrders(orders);
+            renderAll();
+            showToast(`Created ${newOrd.id}`);
+          };
         }
       });
-    });
+
+      renderAll();
+    })();
   </script>
 </body></html>

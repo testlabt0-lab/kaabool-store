@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KABOOL — Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="stitch-theme.css"/>
+<script src="stitch-pages.js"></script>
+<script>tailwind.config = window.STITCH_TAILWIND_CONFIG;</script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased">
+<script src="stitch-app.js"></script>
+<script>
+renderStitchShell("settings", "Store Settings", (root) => {
+  const apiUrl = localStorage.getItem("kaabool_api_url") || "http://localhost:8001/graphql/";
+  const ch = localStorage.getItem("kaabool_channel") || "default-channel";
+  root.innerHTML = `
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div><h1 class="font-headline-lg text-on-surface">Store Settings</h1><p class="text-on-surface-variant text-sm mt-1">Configure store identity, payments, Saleor GraphQL API, and theme preferences.</p></div>
+      <div class="flex gap-3">
+        <button onclick="location.reload()" class="px-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant text-sm font-medium hover:bg-surface-container-high">Discard</button>
+        <button onclick="showToast('Store settings saved!')" class="px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed text-sm font-semibold emerald-glow hover:bg-primary">Save Changes</button>
+      </div>
+    </div>
+    <section class="rounded-2xl border border-outline-variant bg-surface-container p-6 flex flex-col gap-4">
+      <h2 class="font-headline-sm text-on-surface">Store Identity &amp; Branding</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Store Name<input class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2.5 text-sm text-on-surface" value="KABOOL Electronics & Electrical Store"/></label>
+        <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Tagline<input class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2.5 text-sm text-on-surface" value="Smart Store .. Smarter Choice"/></label>
+        <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Support Email<input class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2.5 text-sm text-on-surface" value="support@kabool.store"/></label>
+        <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Support Phone<input class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2.5 text-sm text-on-surface tabular-nums" value="+966 11 456 7890"/></label>
+      </div>
+    </section>
+    <section class="rounded-2xl border border-outline-variant bg-surface-container p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between flex-wrap gap-2"><h2 class="font-headline-sm text-on-surface">Saleor GraphQL API Connection</h2><span id="api-badge" class="px-2.5 py-0.5 rounded-full bg-secondary/15 text-secondary font-label-sm">Ready to connect</span></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <label class="flex flex-col gap-1 text-xs text-on-surface-variant">API Endpoint<input id="st-api-url" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2.5 text-sm text-on-surface tabular-nums" value="${apiUrl}"/></label>
+        <label class="flex flex-col gap-1 text-xs text-on-surface-variant">Channel<input id="st-channel" class="rounded-xl bg-surface-container-low border border-outline-variant px-3 py-2.5 text-sm text-on-surface" value="${ch}"/></label>
+      </div>
+      <div class="flex gap-3">
+        <button id="save-api-btn" class="px-4 py-2 rounded-xl bg-primary-container text-on-primary-fixed text-xs font-semibold hover:bg-primary">Save &amp; Test API</button>
+      </div>
+    </section>
+    <section class="rounded-2xl border border-outline-variant bg-surface-container p-6 flex flex-col gap-4">
+      <h2 class="font-headline-sm text-on-surface">Theme &amp; Language</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <button onclick="setStitchTheme('dark');showToast('Dark Emerald Mode active');" class="p-4 rounded-xl border border-outline-variant bg-[#0b1519] text-[#dae4ea] text-left hover:border-primary"><strong class="text-sm">🌙 Dark Emerald Mode</strong><p class="text-xs text-[#86948a] mt-1">Obsidian navy-teal canvas with emerald mint highlights.</p></button>
+        <button onclick="setStitchTheme('light');showToast('Light Mint Mode active');" class="p-4 rounded-xl border border-[#d6e9e0] bg-[#f3f9f6] text-[#0f172a] text-left hover:border-primary"><strong class="text-sm">☀️ Crisp Light Mode</strong><p class="text-xs text-[#475569] mt-1">Daylight mint-white workspace with pure white cards.</p></button>
+      </div>
+      <div class="flex gap-3 pt-1">
+        <button onclick="setStitchLang('en');showToast('Language: English (LTR)')" class="px-4 py-2 rounded-xl bg-surface-container-high border border-outline-variant text-xs font-medium hover:border-primary">English (LTR)</button>
+        <button onclick="setStitchLang('ar');showToast('تم التبديل إلى العربية (RTL)')" class="px-4 py-2 rounded-xl bg-surface-container-high border border-outline-variant text-xs font-medium hover:border-primary">العربية (RTL)</button>
+      </div>
+    </section>
+    <section id="support" class="rounded-2xl border border-outline-variant bg-surface-container p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div><h2 class="font-headline-sm text-on-surface">Help &amp; Support</h2><p class="text-xs text-on-surface-variant mt-1">Need help connecting Saleor 3.23, managing products, or printing invoices?</p></div>
+        <span class="px-2.5 py-0.5 rounded-full bg-primary/15 text-primary font-label-sm">24/7 Support</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <a href="../index.html" class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/60 hover:border-primary transition-colors"><strong class="text-on-surface block">Open Storefront</strong><span class="text-on-surface-variant">Preview live customer store</span></a>
+        <a href="integrations.html" class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/60 hover:border-primary transition-colors"><strong class="text-on-surface block">API &amp; Payments</strong><span class="text-on-surface-variant">Manage Saleor, Mada, Tabby</span></a>
+        <a href="reports.html" class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/60 hover:border-primary transition-colors"><strong class="text-on-surface block">Export Reports</strong><span class="text-on-surface-variant">Print PDF analytics &amp; CSV</span></a>
+      </div>
+    </section>`;
+  document.getElementById("save-api-btn").onclick = async () => {
+    const u = document.getElementById("st-api-url").value.trim();
+    const c = document.getElementById("st-channel").value.trim();
+    localStorage.setItem("kaabool_api_url", u);
+    localStorage.setItem("kaabool_channel", c);
+    const badge = document.getElementById("api-badge");
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 2500);
+    try {
+      const r = await fetch(u, { method: "POST", signal: ctrl.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: "{ shop { name } }" }) });
+      const j = await r.json();
+      if (j?.data?.shop?.name) { badge.className = "px-2.5 py-0.5 rounded-full bg-primary/15 text-primary font-label-sm"; badge.textContent = "Connected: " + j.data.shop.name; showToast("Connected to Saleor!"); return; }
+    } catch (_) {} finally { clearTimeout(timer); }
+    badge.className = "px-2.5 py-0.5 rounded-full bg-error/15 text-error font-label-sm";
+    badge.textContent = "Offline — Demo Mode";
+    showToast("Saved! Running in Demo Mode until Saleor is online.");
+  };
+});
+</script>
+</body></html>

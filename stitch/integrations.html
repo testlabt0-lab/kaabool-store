@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KABOOL — Integrations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="stitch-theme.css"/>
+<script src="stitch-pages.js"></script>
+<script>tailwind.config = window.STITCH_TAILWIND_CONFIG;</script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased">
+<script src="stitch-app.js"></script>
+<script>
+const APPS = [
+  ["Saleor GraphQL 3.23","Headless e-commerce core API & inventory engine","api","Configured",true],
+  ["Mada / Visa / Mastercard","Direct bank & card payments via Stripe","credit_card","Connected",true],
+  ["Apple Pay Express","One-tap biometric checkout for iOS/macOS","smartphone","Connected",true],
+  ["Tabby BNPL","Split purchases in 4 interest-free payments","calendar_month","Connected",true],
+  ["Aramex / DHL Express","Automated shipping labels & live tracking","local_shipping","Ready",false],
+  ["WhatsApp Business","Instant order & shipment notifications","chat","Connected",true],
+];
+renderStitchShell("integrations", "Integrations", (root) => {
+  root.innerHTML = `
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div><h1 class="font-headline-lg text-on-surface">Integrations</h1><p class="text-on-surface-variant text-sm mt-1">Connect payment gateways, shipping carriers, messaging, and your Saleor API.</p></div>
+      <a href="settings.html" class="px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed text-sm font-semibold emerald-glow hover:bg-primary">Configure API</a>
+    </div>
+    <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+      ${APPS.map(([n,d,ic,st,on])=>`
+        <div class="rounded-2xl border border-outline-variant bg-surface-container p-5 flex flex-col gap-4 hover:border-primary/40 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="w-11 h-11 rounded-xl bg-primary/15 text-primary flex items-center justify-center"><span class="material-symbols-outlined">${ic}</span></div>
+            <label class="relative inline-flex items-center cursor-pointer"><input ${on?'checked':''} onchange="showToast('${n} updated')" class="sr-only peer" type="checkbox"/><div class="w-9 h-5 bg-surface-container-high rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div></label>
+          </div>
+          <div><h3 class="font-title-md text-on-surface">${n}</h3><p class="text-xs text-on-surface-variant mt-1">${d}</p></div>
+          <div class="flex justify-between items-center pt-2 border-t border-outline-variant/40">
+            <span class="px-2.5 py-0.5 rounded-full ${on?'bg-primary/15 text-primary':'bg-secondary/15 text-secondary'} font-label-sm">${st}</span>
+            <a href="settings.html" class="text-xs text-primary font-semibold hover:underline">Manage →</a>
+          </div>
+        </div>`).join("")}
+    </section>`;
+});
+</script>
+</body></html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KABOOL — Inventory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="stitch-theme.css"/>
+<script src="stitch-pages.js"></script>
+<script>tailwind.config = window.STITCH_TAILWIND_CONFIG;</script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased">
+<script src="stitch-app.js"></script>
+<script>
+renderStitchShell("inventory", "Inventory & Stock Control", (root) => {
+  const queue = [
+    ["Mechanical RGB Keyboard Pro","KB-ACC-502","Riyadh Central",0,20,"Out of Stock","bg-error/15 text-error","bg-error"],
+    ["GaN 140W Fast Wall Charger","KB-PWR-045","Riyadh Central",4,25,"Critical","bg-error/15 text-error","bg-error"],
+    ["PulseFit Smart Watch Ultra","KB-WTC-088","Jeddah",6,20,"Low Stock","bg-secondary/15 text-secondary","bg-secondary"],
+    ["Kabool 4K HDMI 2.1 Cable 2m","KB-CBL-114","Dammam",9,30,"Low Stock","bg-secondary/15 text-secondary","bg-secondary"],
+    ["Smart Wi-Fi Power Strip","KB-SMH-208","Jeddah",11,25,"Low Stock","bg-secondary/15 text-secondary","bg-secondary"],
+  ];
+  root.innerHTML = `
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div><h1 class="font-headline-lg text-on-surface">Inventory Control</h1><p class="text-on-surface-variant text-sm mt-1">Monitor warehouse stock levels, low-stock alerts, and live stock movements.</p></div>
+      <div class="flex gap-3">
+        <button onclick="showToast('Stock audit report generated')" class="px-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant text-sm font-medium hover:bg-surface-container-high">Stock Audit</button>
+        <a href="products.html" class="px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed text-sm font-semibold emerald-glow hover:bg-primary">+ Adjust Stock</a>
+      </div>
+    </div>
+    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter">
+      ${[["Total Units","18,420","Across 3 warehouses","card-emerald-glow","warehouse","text-primary"],["Low Stock Alerts","284","Reorder recommended","card-amber-glow","warning","text-error"],["Out of Stock","54","Urgent replenishment","card-tertiary-glow","error","text-tertiary"],["Inventory Value","$842,950","↑ 4.8% valuation","card-secondary-glow","payments","text-secondary"]].map(([l,v,s,g,ic,tc])=>`
+        <div class="rounded-2xl border border-outline-variant ${g} p-5 flex items-center justify-between">
+          <div><span class="text-xs text-on-surface-variant">${l}</span><div class="font-headline-md text-on-surface tabular-nums mt-1">${v}</div><span class="text-xs text-primary mt-1 inline-block">${s}</span></div>
+          <div class="w-11 h-11 rounded-xl bg-surface-container-high flex items-center justify-center ${tc}"><span class="material-symbols-outlined">${ic}</span></div>
+        </div>`).join("")}
+    </section>
+    <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter">
+      <div class="xl:col-span-8 rounded-2xl border border-outline-variant bg-surface-container p-6">
+        <div class="flex justify-between items-center mb-4"><h2 class="font-headline-sm text-on-surface">Stock In vs Stock Out</h2><div class="flex gap-4 text-xs text-on-surface-variant"><span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-primary-container inline-block"></i>Stock In</span><span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-secondary inline-block"></i>Stock Out</span></div></div>
+        <svg viewBox="0 0 640 200" class="w-full h-56"><g stroke="#3c4a42" stroke-dasharray="4 4" stroke-opacity="0.45"><line x1="20" y1="30" x2="620" y2="30"/><line x1="20" y1="90" x2="620" y2="90"/><line x1="20" y1="150" x2="620" y2="150"/></g><path d="M20 140 C120 110, 220 130, 320 80 C420 40, 520 70, 620 35" stroke="#4edea3" stroke-width="3" fill="none"/><path d="M20 165 C120 150, 220 145, 320 120 C420 105, 520 115, 620 92" stroke="#adc6ff" stroke-width="2.5" fill="none"/></svg>
+      </div>
+      <div class="xl:col-span-4 rounded-2xl border border-outline-variant bg-surface-container p-6 flex flex-col gap-5">
+        <h2 class="font-headline-sm text-on-surface">Warehouse Utilization</h2>
+        ${[["Main Hub — Riyadh Central","9,840 units",82,"bg-primary-container","text-primary"],["Branch — Jeddah","5,120 units",64,"bg-secondary","text-secondary"],["Express — Dammam","3,460 units",45,"bg-tertiary","text-tertiary"]].map(([w,u,p,b,t])=>`
+          <div><div class="flex justify-between text-xs mb-1.5"><span class="font-medium text-on-surface">${w}</span><span class="${t} font-semibold tabular-nums">${p}% full</span></div><div class="text-[11px] text-on-surface-variant mb-1.5">${u}</div><div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full ${b} rounded-full" style="width:${p}%"></div></div></div>`).join("")}
+      </div>
+    </section>
+    <section class="rounded-2xl border border-outline-variant bg-surface-container overflow-hidden">
+      <div class="p-5 border-b border-outline-variant flex justify-between items-center"><h2 class="font-headline-sm text-on-surface">Low Stock &amp; Reorder Queue</h2><span class="px-2.5 py-0.5 rounded-full bg-error/15 text-error font-label-sm">5 urgent</span></div>
+      <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+        <thead><tr class="border-b border-outline-variant text-on-surface-variant font-label-sm"><th class="py-3 px-4">Product</th><th class="py-3 px-3">Warehouse</th><th class="py-3 px-3">Available</th><th class="py-3 px-3">Min Level</th><th class="py-3 px-3">Health</th><th class="py-3 px-3">Status</th><th class="py-3 px-4 text-right">Action</th></tr></thead>
+        <tbody class="divide-y divide-outline-variant/50 text-sm">
+          ${queue.map(([n,sku,w,av,min,st,sc,bc])=>`<tr class="hover:bg-surface-container-high/50">
+            <td class="py-3 px-4"><div class="font-medium text-on-surface">${n}</div><div class="text-xs text-on-surface-variant tabular-nums">${sku}</div></td>
+            <td class="py-3 px-3 text-on-surface-variant">${w}</td>
+            <td class="py-3 px-3 font-semibold tabular-nums">${av} units</td>
+            <td class="py-3 px-3 text-on-surface-variant tabular-nums">${min} min</td>
+            <td class="py-3 px-3 w-28"><div class="h-1.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full ${bc}" style="width:${Math.min(100,Math.round(av/min*100))}%"></div></div></td>
+            <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full ${sc} font-label-sm">${st}</span></td>
+            <td class="py-3 px-4 text-right"><button onclick="showToast('Reorder PO created for ${sku}')" class="px-3 py-1 rounded-lg bg-primary-container text-on-primary-fixed text-xs font-semibold hover:bg-primary">Reorder</button></td>
+          </tr>`).join("")}
+        </tbody></table></div>
+    </section>`;
+});
+</script>
+</body></html>

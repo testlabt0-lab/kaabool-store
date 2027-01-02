@@ -9,7 +9,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="stitch-theme.css"/>
 <script id="tailwind-config">
     tailwind.config = {
       darkMode: "class",
@@ -164,14 +164,14 @@
 <!-- Navigation Items -->
 <nav aria-label="Sidebar Navigation" class="flex flex-col gap-1">
 <!-- Dashboard (ACTIVE) -->
-<a class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-inverse-primary text-on-primary-fixed font-label-lg text-label-lg emerald-glow transition-colors duration-200" href="#">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-inverse-primary text-on-primary-fixed font-label-lg text-label-lg emerald-glow transition-colors duration-200" href="dashboard.html">
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
 <span>Dashboard</span>
 </div>
 </a>
 <!-- Orders -->
-<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="orders.html">
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
 <span>Orders</span>
@@ -179,35 +179,35 @@
 <span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm tabular-nums">24</span>
 </a>
 <!-- Products -->
-<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="products.html">
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-[20px]">inventory_2</span>
 <span>Products</span>
 </div>
 </a>
 <!-- Customers -->
-<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="customers.html">
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-[20px]">group</span>
 <span>Customers</span>
 </div>
 </a>
 <!-- Suppliers -->
-<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="suppliers.html">
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-[20px]">local_shipping</span>
 <span>Suppliers</span>
 </div>
 </a>
 <!-- Inventory -->
-<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="inventory.html">
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-[20px]">warehouse</span>
 <span>Inventory</span>
 </div>
 </a>
 <!-- Marketing -->
-<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="marketing.html">
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-[20px]">campaign</span>
 <span>Marketing</span>
@@ -215,7 +215,7 @@
 <span class="material-symbols-outlined text-[18px] text-outline">expand_more</span>
 </a>
 <!-- Reports -->
-<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="reports.html">
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-[20px]">bar_chart</span>
 <span>Reports</span>
@@ -223,14 +223,14 @@
 <span class="material-symbols-outlined text-[18px] text-outline">expand_more</span>
 </a>
 <!-- Settings -->
-<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="settings.html">
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-[20px]">settings</span>
 <span>Settings</span>
 </div>
 </a>
 <!-- Integrations -->
-<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="integrations.html">
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-[20px]">extension</span>
 <span>Integrations</span>
@@ -240,13 +240,13 @@
 </div>
 <!-- Bottom Pinned Section -->
 <div class="flex flex-col gap-2 pt-3 border-t border-outline-variant">
-<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="settings.html#support">
 <span class="material-symbols-outlined text-[20px]">help_outline</span>
 <span>Help &amp; Support</span>
 </a>
 <div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-container border border-outline-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer">
 <div class="flex items-center gap-2.5 min-w-0">
-<img class="w-9 h-9 rounded-full object-cover border border-primary/40 shrink-0" data-alt="Studio portrait of a confident male technology executive and store administrator in a sleek dark minimalist office, wearing smart casual dark attire, illuminated by subtle emerald mint rim lighting against a deep obsidian navy-teal background, crisp modern SaaS avatar aesthetic." src="../assets/products/headphones.jpg"/>
+<div class="w-9 h-9 rounded-full bg-primary-container/20 border border-primary/40 text-primary font-bold flex items-center justify-center shrink-0">A</div>
 <div class="flex flex-col min-w-0">
 <span class="font-label-lg text-label-lg text-on-surface truncate">Admin</span>
 <span class="font-label-sm text-label-sm text-on-surface-variant truncate">Super Admin</span>
@@ -527,7 +527,7 @@
 </div>
 <h2 class="font-headline-sm text-headline-sm text-on-surface">Recent Orders</h2>
 </div>
-<a class="font-label-md text-label-md text-primary hover:underline flex items-center gap-1" href="#">
+<a class="font-label-md text-label-md text-primary hover:underline flex items-center gap-1" href="orders.html">
 <span>View All</span>
 <span>→</span>
 </a>
@@ -537,51 +537,51 @@
 <table class="w-full text-left border-collapse">
 <thead>
 <tr class="border-b border-outline-variant text-on-surface-variant font-label-sm text-label-sm">
-<th class="py-2.5 pr-2">#</th>
-<th class="py-2.5 px-2">Customer</th>
-<th class="py-2.5 px-2">Amount</th>
-<th class="py-2.5 px-2">Status</th>
+<th class="py-2.5 px-1.5">#</th>
+<th class="py-2.5 px-1.5">Customer</th>
+<th class="py-2.5 px-1.5">Amount</th>
+<th class="py-2.5 px-1.5">Status</th>
 </tr>
 </thead>
 <tbody class="divide-y divide-outline-variant/50 font-body-sm text-body-sm">
 <tr class="hover:bg-surface-container-high/50 transition-colors">
-<td class="py-3 pr-2 font-label-md text-label-md text-on-surface tabular-nums whitespace-nowrap">#ORD-10472</td>
-<td class="py-3 px-2 text-on-surface truncate max-w-[120px]">Ahmed Al-Mansoori</td>
-<td class="py-3 px-2 text-on-surface font-medium tabular-nums whitespace-nowrap">$249.99</td>
-<td class="py-3 px-2 whitespace-nowrap">
-<span class="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm">Delivered</span>
+<td class="py-3 px-1.5 font-label-md text-[11px] text-on-surface tabular-nums whitespace-nowrap" dir="ltr">#ORD-10472</td>
+<td class="py-3 px-1.5 text-on-surface truncate max-w-[100px]">Ahmed Al-Mansoori</td>
+<td class="py-3 px-1.5 text-on-surface font-medium tabular-nums whitespace-nowrap" dir="ltr">$249.99</td>
+<td class="py-3 px-1.5 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-[11px]">Delivered</span>
 </td>
 </tr>
 <tr class="hover:bg-surface-container-high/50 transition-colors">
-<td class="py-3 pr-2 font-label-md text-label-md text-on-surface tabular-nums whitespace-nowrap">#ORD-10471</td>
-<td class="py-3 px-2 text-on-surface truncate max-w-[120px]">Sara Mohammed</td>
-<td class="py-3 px-2 text-on-surface font-medium tabular-nums whitespace-nowrap">$129.50</td>
-<td class="py-3 px-2 whitespace-nowrap">
-<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/25 text-secondary font-label-sm text-label-sm">Processing</span>
+<td class="py-3 px-1.5 font-label-md text-[11px] text-on-surface tabular-nums whitespace-nowrap" dir="ltr">#ORD-10471</td>
+<td class="py-3 px-1.5 text-on-surface truncate max-w-[100px]">Sara Mohammed</td>
+<td class="py-3 px-1.5 text-on-surface font-medium tabular-nums whitespace-nowrap" dir="ltr">$129.50</td>
+<td class="py-3 px-1.5 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/25 text-secondary font-label-sm text-[11px]">Processing</span>
 </td>
 </tr>
 <tr class="hover:bg-surface-container-high/50 transition-colors">
-<td class="py-3 pr-2 font-label-md text-label-md text-on-surface tabular-nums whitespace-nowrap">#ORD-10470</td>
-<td class="py-3 px-2 text-on-surface truncate max-w-[120px]">Mohamed Ali</td>
-<td class="py-3 px-2 text-on-surface font-medium tabular-nums whitespace-nowrap">$349.00</td>
-<td class="py-3 px-2 whitespace-nowrap">
-<span class="px-2.5 py-0.5 rounded-full bg-error-container/30 text-error font-label-sm text-label-sm">Shipped</span>
+<td class="py-3 px-1.5 font-label-md text-[11px] text-on-surface tabular-nums whitespace-nowrap" dir="ltr">#ORD-10470</td>
+<td class="py-3 px-1.5 text-on-surface truncate max-w-[100px]">Mohamed Ali</td>
+<td class="py-3 px-1.5 text-on-surface font-medium tabular-nums whitespace-nowrap" dir="ltr">$349.00</td>
+<td class="py-3 px-1.5 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded-full bg-error-container/30 text-error font-label-sm text-[11px]">Shipped</span>
 </td>
 </tr>
 <tr class="hover:bg-surface-container-high/50 transition-colors">
-<td class="py-3 pr-2 font-label-md text-label-md text-on-surface tabular-nums whitespace-nowrap">#ORD-10469</td>
-<td class="py-3 px-2 text-on-surface truncate max-w-[120px]">Fatima Hassan</td>
-<td class="py-3 px-2 text-on-surface font-medium tabular-nums whitespace-nowrap">$199.99</td>
-<td class="py-3 px-2 whitespace-nowrap">
-<span class="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm">Delivered</span>
+<td class="py-3 px-1.5 font-label-md text-[11px] text-on-surface tabular-nums whitespace-nowrap" dir="ltr">#ORD-10469</td>
+<td class="py-3 px-1.5 text-on-surface truncate max-w-[100px]">Fatima Hassan</td>
+<td class="py-3 px-1.5 text-on-surface font-medium tabular-nums whitespace-nowrap" dir="ltr">$199.99</td>
+<td class="py-3 px-1.5 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-[11px]">Delivered</span>
 </td>
 </tr>
 <tr class="hover:bg-surface-container-high/50 transition-colors">
-<td class="py-3 pr-2 font-label-md text-label-md text-on-surface tabular-nums whitespace-nowrap">#ORD-10468</td>
-<td class="py-3 px-2 text-on-surface truncate max-w-[120px]">Yousef Ahmed</td>
-<td class="py-3 px-2 text-on-surface font-medium tabular-nums whitespace-nowrap">$89.75</td>
-<td class="py-3 px-2 whitespace-nowrap">
-<span class="px-2.5 py-0.5 rounded-full bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm">Pending</span>
+<td class="py-3 px-1.5 font-label-md text-[11px] text-on-surface tabular-nums whitespace-nowrap" dir="ltr">#ORD-10468</td>
+<td class="py-3 px-1.5 text-on-surface truncate max-w-[100px]">Yousef Ahmed</td>
+<td class="py-3 px-1.5 text-on-surface font-medium tabular-nums whitespace-nowrap" dir="ltr">$89.75</td>
+<td class="py-3 px-1.5 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/20 text-tertiary font-label-sm text-[11px]">Pending</span>
 </td>
 </tr>
 </tbody>
@@ -598,29 +598,29 @@
 </div>
 <!-- Action Buttons Grid -->
 <div class="grid grid-cols-2 gap-3">
-<button class="col-span-2 sm:col-span-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg emerald-glow hover:bg-primary transition-colors">
+<a href="products.html?action=add" class="col-span-2 sm:col-span-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg emerald-glow hover:bg-primary transition-colors">
 <span>Add Product</span>
 <span class="material-symbols-outlined text-[18px]">add</span>
-</button>
-<button class="col-span-2 sm:col-span-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-bright transition-colors">
+</a>
+<a href="customers.html?action=add" class="col-span-2 sm:col-span-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-bright transition-colors">
 <span class="material-symbols-outlined text-[18px] text-primary">person_add</span>
 <span>Add Customer</span>
-</button>
-<button class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-bright transition-colors">
+</a>
+<a href="marketing.html?action=coupon" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-bright transition-colors">
 <span class="material-symbols-outlined text-[18px] text-secondary">sell</span>
 <span>Create Coupon</span>
-</button>
-<button class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-bright transition-colors">
+</a>
+<a href="reports.html" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-bright transition-colors">
 <span class="material-symbols-outlined text-[18px] text-tertiary">analytics</span>
 <span>View Reports</span>
-</button>
+</a>
 </div>
 <!-- Bottom Promotional Glass Card -->
 <div class="mt-1 rounded-xl border border-primary/30 bg-surface-container-low p-4 flex items-center justify-between gap-4 relative overflow-hidden">
 <div class="flex flex-col gap-2 z-10">
 <span class="font-title-md text-title-md text-on-surface">Upgrade Your Store</span>
 <p class="font-body-sm text-body-sm text-on-surface-variant">Unlock more features with KABOOL Pro</p>
-<button class="mt-1 self-start px-4 py-1.5 rounded-full bg-primary-container text-on-primary-fixed font-label-md text-label-md emerald-glow hover:bg-primary transition-colors">
+<button onclick="showToast('KABOOL Pro plan unlocked in demo preview!')" class="mt-1 self-start px-4 py-1.5 rounded-full bg-primary-container text-on-primary-fixed font-label-md text-label-md emerald-glow hover:bg-primary transition-colors">
                   Upgrade Now →
                 </button>
 </div>
@@ -648,5 +648,36 @@
         document.exitFullscreen().catch(() => {});
       }
     }
+  </script>
+<script src="stitch-app.js"></script>
+<script>
+    // Wire Recent Orders rows directly to orders.html?id=...
+    document.querySelectorAll('table tbody tr').forEach(tr => {
+      const idCell = tr.querySelector('td');
+      if (!idCell) return;
+      const ordId = idCell.textContent.trim();
+      tr.classList.add('cursor-pointer');
+      tr.addEventListener('click', () => {
+        location.href = 'orders.html?id=' + encodeURIComponent(ordId);
+      });
+    });
+    // Render dynamic sales period selector
+    document.querySelectorAll('button').forEach(b => {
+      if (b.textContent.includes('Last 30 Days')) {
+        const periods = ['Last 7 Days', 'Last 30 Days', 'Last 90 Days'];
+        const totals = { 'Last 7 Days': '$6,420', 'Last 30 Days': '$24,780', 'Last 90 Days': '$71,890' };
+        let i = 1;
+        b.addEventListener('click', () => {
+          i = (i + 1) % periods.length;
+          const p = periods[i];
+          b.querySelector('span').textContent = p;
+          const bigVal = b.closest('div').parentElement.querySelector('.font-headline-lg');
+          if (bigVal) bigVal.textContent = totals[p];
+          const tt = document.querySelector('svg text[text-anchor="middle"]');
+          if (tt) tt.textContent = totals[p];
+          showToast('Sales Overview: ' + p);
+        });
+      }
+    });
   </script>
 </body></html>
